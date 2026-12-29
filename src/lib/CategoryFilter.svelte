@@ -32,7 +32,7 @@ let {
   {#each categories as category (category.id)}
     <SegmentedControl.Item
       value={category.id}
-      class="btn btn-sm min-w-0 flex-1 cursor-pointer px-1 text-xs font-semibold data-[state=checked]:preset-filled-primary-500">
+      class="btn btn-sm data-[state=checked]:preset-filled-primary-500 min-w-0 flex-1 cursor-pointer px-1 text-xs font-semibold">
       <SegmentedControl.ItemText>{category.label}</SegmentedControl.ItemText>
       <SegmentedControl.ItemHiddenInput />
     </SegmentedControl.Item>

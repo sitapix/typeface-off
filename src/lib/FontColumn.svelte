@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { Font } from '$lib/fonts';
+import type { Font } from '#lib/fonts.ts';
 import FontHeader from './FontHeader.svelte';
 import FontPreview from './FontPreview.svelte';
 

@@ -168,7 +168,7 @@ function runnerSize(family: string): string {
     {#if champ}
       <!-- champion: the winner set huge in its own face -->
       <div
-        class="champion relative z-10 text-[13.06cqw] leading-[0.9] tracking-[-0.03em] break-words text-balance text-white"
+        class="champion relative z-10 text-[13.06cqw] leading-[0.9] tracking-[-0.03em] text-balance break-words text-white"
         style="font-family: '{championFamily}'">
         {championFamily}
       </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 import { page } from '$app/state';
 import Icon from './Icon.svelte';
 
@@ -12,30 +12,22 @@ import Icon from './Icon.svelte';
 // restarts a finished result) instead of re-navigating to the current URL.
 let { onhome }: { onhome?: () => void } = $props();
 
-const homeHref = `${base}/`;
-const browseHref = `${base}/browse`;
-const aboutHref = `${base}/about`;
 const items = [
-  { href: homeHref, label: 'Game', icon: 'bracket' },
-  { href: browseHref, label: 'Browse', icon: 'compare' },
-  { href: aboutHref, label: 'About', icon: 'info' }
+  { id: '/', href: resolve('/'), label: 'Game', icon: 'bracket' },
+  { id: '/browse', href: resolve('/browse'), label: 'Browse', icon: 'compare' },
+  { id: '/about', href: resolve('/about'), label: 'About', icon: 'info' }
 ];
-
-// Trailing-slash-insensitive match so the base root ('' vs '/') still lights up.
-const norm = (p: string) => p.replace(/\/+$/, '') || '/';
-const here = $derived(norm(page.url.pathname));
 
 // Font-detail pages ('/SpaceGrotesk', …) are reached from Browse and are part of
 // browsing, so light Browse for any route that isn't one of the three top-level
 // destinations — keeps the bar oriented instead of reading as "nowhere".
-const isActive = (href: string) => {
-  if (norm(href) === norm(browseHref))
-    return here !== norm(homeHref) && here !== norm(aboutHref);
-  return here === norm(href);
-};
+const isActive = (id: string) =>
+  id === '/browse'
+    ? page.route.id !== '/' && page.route.id !== '/about'
+    : page.route.id === id;
 
-function handleClick(event: MouseEvent, href: string) {
-  if (norm(href) === norm(homeHref) && isActive(href) && onhome) {
+function handleClick(event: MouseEvent, id: string) {
+  if (id === '/' && isActive(id) && onhome) {
     event.preventDefault();
     onhome();
   }
@@ -44,16 +36,16 @@ function handleClick(event: MouseEvent, href: string) {
 
 <nav
   aria-label="Primary"
-  class="bottom-nav shrink-0 border-t border-surface-200-800 bg-surface-100-900 lg:hidden">
+  class="bottom-nav border-surface-200-800 bg-surface-100-900 shrink-0 border-t lg:hidden">
   <ul class="mx-auto flex max-w-md items-stretch justify-around">
     {#each items as item (item.href)}
       <li class="flex-1">
         <a
           href={item.href}
-          onclick={(e) => handleClick(e, item.href)}
-          aria-current={isActive(item.href) ? 'page' : undefined}
+          onclick={(e) => handleClick(e, item.id)}
+          aria-current={isActive(item.id) ? 'page' : undefined}
           class="flex h-full items-center justify-center py-1.5 transition-colors {isActive(
-            item.href
+            item.id
           )
             ? 'text-primary-500'
             : 'text-surface-800-200 hover:text-surface-900-100'}">
@@ -61,8 +53,8 @@ function handleClick(event: MouseEvent, href: string) {
                current tab is distinguishable without relying on hue alone (WCAG
                color-not-only) — and aria-current carries it for screen readers. -->
           <span
-            class="flex min-w-[3.5rem] flex-col items-center gap-0.5 rounded-xl px-4 py-1 text-[11px] font-medium leading-none {isActive(
-              item.href
+            class="flex min-w-[3.5rem] flex-col items-center gap-0.5 rounded-xl px-4 py-1 text-[11px] leading-none font-medium {isActive(
+              item.id
             )
               ? 'bg-primary-500/15'
               : ''}">

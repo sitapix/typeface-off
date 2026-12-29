@@ -12,8 +12,8 @@ import {
   previewText,
   specimenScheme,
   isCustomPreview
-} from '$lib/store.svelte';
-import { schemeAt } from '$lib/specimenSchemes';
+} from '#lib/store.svelte.ts';
+import { schemeAt } from '#lib/specimenSchemes.ts';
 let {
   fontFamily = 'Inter',
   fontSize = 20,
@@ -38,8 +38,9 @@ const hasCustom = $derived(isCustomPreview(previewText.value));
     <span class="dot h-3 w-3 rounded-full"></span>
     <span class="dot h-3 w-3 rounded-full"></span>
     <span class="dot h-3 w-3 rounded-full"></span>
-    <span class="url ml-2 truncate text-sm"
-      >{hasCustom ? 'Your text' : 'en.wikipedia.org › Kola nut'}</span>
+    <span class="url ml-2 truncate text-sm">
+      {hasCustom ? 'Your text' : 'en.wikipedia.org › Kola nut'}
+    </span>
   </div>
 
   {#if hasCustom}
@@ -68,8 +69,9 @@ const hasCustom = $derived(isCustomPreview(previewText.value));
         <span class="link underline">caffeine</span>-containing seeds are used
         as flavoring in various carbonated soft drinks; the name
         <em class="italic">cola</em>
-        derives from this use.<sup class="cite align-super text-[0.7em]"
-          >[1]</sup>
+        derives from this use.<sup class="footnote align-super text-[0.7em]">
+          [1]
+        </sup>
       </p>
       <p class="mt-3 opacity-90">
         Chewed in West African cultures individually or in a social setting, the
@@ -109,7 +111,7 @@ const hasCustom = $derived(isCustomPreview(previewText.value));
 .article-body .link {
   color: var(--ink);
 }
-.article-body .cite {
+.article-body .footnote {
   color: var(--ink);
   opacity: 0.75;
 }

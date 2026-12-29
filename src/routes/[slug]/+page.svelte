@@ -1,5 +1,6 @@
 <script lang="ts">
-import { base } from '$app/paths';
+import { onMount } from 'svelte';
+import { resolve } from '$app/paths';
 import { afterNavigate } from '$app/navigation';
 import {
   Icon,
@@ -14,8 +15,9 @@ import {
   FontLinks,
   ListEmptyState,
   getFontByFamily
-} from '$lib';
-import { fontSlug } from '$lib/slug';
+} from '#lib';
+import { fontSlug } from '#lib/slug.ts';
+import { lazyFont } from '#lib/lazyFont.ts';
 import {
   fontSize,
   fontFamilyRight,
@@ -24,13 +26,21 @@ import {
   ligatures,
   editMode,
   DEFAULT_TEXT
-} from '$lib/store.svelte';
+} from '#lib/store.svelte.ts';
 
 let { data } = $props();
 
 let sidebarComponent: { scrollToTop: () => void } | undefined;
 
 const currentFont = $derived(data.font);
+
+// The picker lists every font, so prerendering it would repeat the same ~290
+// rows in every detail page's HTML. Render it in the browser instead; /browse
+// still links to every font for crawlers and no-JS visitors.
+let mounted = $state(false);
+onMount(() => {
+  mounted = true;
+});
 
 // Edit mode swaps the specimen for the one editable specimen (the SSOT). Mono
 // keeps its in-place code editing, so only collapse for text fonts.
@@ -70,12 +80,12 @@ afterNavigate(() => {
       {#if currentFont}
         <div class="flex flex-col gap-4">
           <nav class="flex items-center gap-2 text-sm">
-            <a class="anchor" href="{base}/browse">Browse</a>
+            <a class="anchor" href={resolve('/browse')}>Browse</a>
             <span aria-hidden="true">&rsaquo;</span>
             <span>{currentFont.family}</span>
           </nav>
           <h1 class="h2">{currentFont.family}</h1>
-          <details class="disclosure">
+          <details class="fold">
             <summary
               class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium select-none [&::-webkit-details-marker]:hidden">
               <span>{currentFont.variants.length} styles</span>
@@ -97,7 +107,7 @@ afterNavigate(() => {
               fontSize={18}
               ligatures={ligatures.value} />
           </div>
-          <details class="disclosure">
+          <details class="fold">
             <summary
               class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium select-none [&::-webkit-details-marker]:hidden">
               <span>Download &amp; links</span>
@@ -109,10 +119,12 @@ afterNavigate(() => {
             <div class="mt-3 flex min-w-0 flex-col gap-3">
               {#if currentFont.designer}
                 <p class="min-w-0 text-sm leading-snug">
-                  <span class="block text-xs text-surface-800-200"
-                    >Designed by</span>
-                  <span class="block truncate" title={currentFont.designer}
-                    >{currentFont.designer}</span>
+                  <span class="text-surface-800-200 block text-xs">
+                    Designed by
+                  </span>
+                  <span class="block truncate" title={currentFont.designer}>
+                    {currentFont.designer}
+                  </span>
                 </p>
               {/if}
               <FontLinks
@@ -135,9 +147,9 @@ afterNavigate(() => {
         <ListEmptyState
           term={searchTerm.value}
           onclearSearch={() => (searchTerm.value = '')} />
-      {:else}
+      {:else if mounted}
         <div class="table-wrap !rounded-none">
-          <table class="table !whitespace-nowrap !rounded-none text-left">
+          <table class="table !rounded-none text-left !whitespace-nowrap">
             <tbody>
               {#each fonts as font (font.family)}
                 <tr
@@ -145,14 +157,16 @@ afterNavigate(() => {
                   font.family
                     ? 'preset-tonal-primary'
                     : ''}">
-                  <td class="max-w-[9rem] !whitespace-nowrap p-0">
+                  <td class="max-w-[9rem] p-0 !whitespace-nowrap">
                     <a
-                      href="{base}/{fontSlug(font.family)}"
-                      style="font-family: '{font.family}'"
+                      href={resolve('/[slug]', { slug: fontSlug(font.family) })}
+                      {@attach lazyFont(font.family)}
                       aria-current={currentFont?.family === font.family
                         ? 'page'
                         : undefined}
-                      class="block truncate px-3 py-2">{font.family}</a>
+                      class="block truncate px-3 py-2">
+                      {font.family}
+                    </a>
                   </td>
                   <td class="hidden md:table-cell">
                     <button
@@ -186,14 +200,16 @@ afterNavigate(() => {
 
   {#if currentFont && textEditing}
     <!-- edit mode: the one editable specimen (SSOT) -->
-    <div class="h-full bg-surface-50-950 p-4">
+    <div class="bg-surface-50-950 h-full p-4">
       <SpecimenEditor seedHtml={DEFAULT_TEXT} class="h-full" />
     </div>
   {:else if currentFont}
-    <div class="preview-shell h-full bg-surface-50-950 p-3 sm:p-4">
+    <div class="preview-shell bg-surface-50-950 h-full p-3 sm:p-4">
       <div
-        class="preview-grid grid h-full min-h-0 gap-3 sm:gap-4"
-        class:has-compare={Boolean(fontFamilyRight.value)}>
+        class={[
+          'preview-grid grid h-full min-h-0 gap-3 sm:gap-4',
+          { 'has-compare': Boolean(fontFamilyRight.value) }
+        ]}>
         <div class="flex min-h-0">
           <FontColumn
             font={currentFont}
@@ -208,8 +224,9 @@ afterNavigate(() => {
               ligatures={ligatures.value} />
             <button
               class="btn btn-sm preset-tonal-surface shrink-0 self-center"
-              onclick={() => (fontFamilyRight.value = '')}
-              >Clear comparison</button>
+              onclick={() => (fontFamilyRight.value = '')}>
+              Clear comparison
+            </button>
           </div>
         {/if}
       </div>
@@ -217,15 +234,16 @@ afterNavigate(() => {
   {:else}
     <div class="flex h-full flex-col items-center justify-center gap-4 p-8">
       <h2 class="h2">Font not found</h2>
-      <a class="btn preset-filled-primary-500" href="{base}/browse"
-        >Back to Browse</a>
+      <a class="btn preset-filled-primary-500" href={resolve('/browse')}>
+        Back to Browse
+      </a>
     </div>
   {/if}
 </AppFrame>
 
 <style>
 /* Rotate the disclosure chevron when its <details> is open. */
-.disclosure[open] :global(.chevron) {
+.fold[open] :global(.chevron) {
   transform: rotate(180deg);
 }
 .preview-shell {

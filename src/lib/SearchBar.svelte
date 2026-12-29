@@ -1,6 +1,6 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import { searchTerm } from '$lib/store.svelte';
+import { searchTerm } from '#lib/store.svelte.ts';
 
 let placeholderText = $state('Search …');
 let searchInput: HTMLInputElement;

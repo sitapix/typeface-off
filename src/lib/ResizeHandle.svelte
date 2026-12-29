@@ -1,5 +1,5 @@
 <script lang="ts">
-import { sidebarWidth } from '$lib/store.svelte';
+import { sidebarWidth } from '#lib/store.svelte.ts';
 
 // Thin vertical drag handle on the right edge of the desktop sidebar rail. It
 // resizes the rail by writing a px width to the shared `sidebarWidth` store; the
@@ -74,8 +74,7 @@ function onkeydown(e: KeyboardEvent) {
   aria-valuemax={520}
   title="Drag to resize (double-click to reset)"
   tabindex="0"
-  class="resize-handle hidden xl:block"
-  class:dragging={dragging}
+  class={['resize-handle hidden xl:block', { dragging }]}
   onpointerdown={onpointerdown}
   onkeydown={onkeydown}
   ondblclick={() => (sidebarWidth.value = DEFAULT)}>

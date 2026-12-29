@@ -1,8 +1,8 @@
 <script lang="ts">
-import { base } from '$app/paths';
-import { AppFrame, Header, Icon } from '$lib';
-import { QUICK_SIZE } from '$lib/roster';
-import { CATEGORIES } from '$lib/categories';
+import { asset, resolve } from '$app/paths';
+import { AppFrame, Header, Icon } from '#lib';
+import { QUICK_SIZE } from '#lib/roster.ts';
+import { CATEGORIES } from '#lib/categories.ts';
 
 let { data } = $props();
 
@@ -26,7 +26,7 @@ const categoryCount = CATEGORIES.length;
     <Header showMenu={false} />
   {/snippet}
 
-  <div class="h-full overflow-auto bg-surface-50-950">
+  <div class="bg-surface-50-950 h-full overflow-auto">
     <article class="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-16 lg:py-20">
       <header class="max-w-[68ch]">
         <h1
@@ -40,23 +40,23 @@ const categoryCount = CATEGORIES.length;
       </header>
 
       <dl
-        class="mt-10 grid grid-cols-1 border-y border-surface-200-800 sm:grid-cols-3">
+        class="border-surface-200-800 mt-10 grid grid-cols-1 border-y sm:grid-cols-3">
         <div class="py-5 sm:pr-6">
-          <dt class="text-sm text-surface-800-200">Open-source families</dt>
+          <dt class="text-surface-800-200 text-sm">Open-source families</dt>
           <dd class="mt-1 text-2xl font-semibold tabular-nums">
             {familyCount}
           </dd>
         </div>
         <div
-          class="border-t border-surface-200-800 py-5 sm:border-t-0 sm:border-l sm:px-6">
-          <dt class="text-sm text-surface-800-200">Type categories</dt>
+          class="border-surface-200-800 border-t py-5 sm:border-t-0 sm:border-l sm:px-6">
+          <dt class="text-surface-800-200 text-sm">Type categories</dt>
           <dd class="mt-1 text-2xl font-semibold tabular-nums">
             {categoryCount}
           </dd>
         </div>
         <div
-          class="border-t border-surface-200-800 py-5 sm:border-t-0 sm:border-l sm:pl-6">
-          <dt class="text-sm text-surface-800-200">Game format</dt>
+          class="border-surface-200-800 border-t py-5 sm:border-t-0 sm:border-l sm:pl-6">
+          <dt class="text-surface-800-200 text-sm">Game format</dt>
           <dd class="mt-1 text-2xl font-semibold">Two at a time</dd>
         </div>
       </dl>
@@ -83,11 +83,11 @@ const categoryCount = CATEGORIES.length;
           </p>
         </div>
 
-        <dl class="mt-7 grid border-y border-surface-200-800 sm:grid-cols-2">
+        <dl class="border-surface-200-800 mt-7 grid border-y sm:grid-cols-2">
           <div class="py-6 sm:pr-8">
             <dt class="flex flex-wrap items-baseline gap-2">
               <span class="text-xl font-semibold">Quick</span>
-              <span class="text-sm text-surface-800-200">Top {QUICK_SIZE}</span>
+              <span class="text-surface-800-200 text-sm">Top {QUICK_SIZE}</span>
             </dt>
             <dd class="mt-3 max-w-[44ch] leading-relaxed">
               The {QUICK_SIZE} most popular Google Fonts in that category. Fast to
@@ -95,11 +95,12 @@ const categoryCount = CATEGORIES.length;
             </dd>
           </div>
           <div
-            class="border-t border-surface-200-800 py-6 sm:border-t-0 sm:border-l sm:pl-8">
+            class="border-surface-200-800 border-t py-6 sm:border-t-0 sm:border-l sm:pl-8">
             <dt class="flex flex-wrap items-baseline gap-2">
               <span class="text-xl font-semibold">Full</span>
-              <span class="text-sm text-surface-800-200"
-                >Everything + favorites</span>
+              <span class="text-surface-800-200 text-sm">
+                Everything + favorites
+              </span>
             </dt>
             <dd class="mt-3 max-w-[44ch] leading-relaxed">
               Popular picks, self-hosted fonts Google does not have, and unusual
@@ -110,15 +111,15 @@ const categoryCount = CATEGORIES.length;
       </section>
 
       <section
-        class="mt-14 flex flex-col gap-5 border-t border-surface-200-800 pt-8 sm:mt-16 sm:flex-row sm:items-end sm:justify-between">
+        class="border-surface-200-800 mt-14 flex flex-col gap-5 border-t pt-8 sm:mt-16 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-[52ch]">
           <h2 class="text-2xl font-semibold tracking-tight">See every name</h2>
-          <p class="mt-3 leading-relaxed text-surface-800-200">
+          <p class="text-surface-800-200 mt-3 leading-relaxed">
             Open the plain A-Z list of all {familyCount} families, one per line.
           </p>
         </div>
         <a
-          href="{base}/font-names.html"
+          href={asset('font-names.html')}
           target="_blank"
           rel="noopener noreferrer"
           class="btn preset-tonal-surface shrink-0 gap-2 self-start sm:self-auto">
@@ -129,10 +130,12 @@ const categoryCount = CATEGORIES.length;
       </section>
 
       <div class="mt-10 flex flex-wrap gap-3">
-        <a href="{base}/" class="btn preset-filled-primary-500"
-          >Play the game</a>
-        <a href="{base}/browse" class="btn preset-tonal-surface"
-          >Browse fonts</a>
+        <a href={resolve('/')} class="btn preset-filled-primary-500">
+          Play the game
+        </a>
+        <a href={resolve('/browse')} class="btn preset-tonal-surface">
+          Browse fonts
+        </a>
       </div>
     </article>
   </div>

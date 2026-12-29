@@ -17,8 +17,8 @@ import {
   specimenScheme,
   DEFAULT_TEXT,
   isCustomPreview
-} from '$lib/store.svelte';
-import { schemeAt } from '$lib/specimenSchemes';
+} from '#lib/store.svelte.ts';
+import { schemeAt } from '#lib/specimenSchemes.ts';
 import Icon from './Icon.svelte';
 
 let {
@@ -119,8 +119,7 @@ function reset() {
   <div class="se-toolbar flex items-center gap-1 px-3 py-2">
     <button
       type="button"
-      class="se-btn"
-      class:active={active.bold}
+      class={['se-btn', { active: active.bold }]}
       aria-pressed={active.bold}
       title="Bold (⌘B)"
       aria-label="Bold"
@@ -129,8 +128,7 @@ function reset() {
     </button>
     <button
       type="button"
-      class="se-btn"
-      class:active={active.italic}
+      class={['se-btn', { active: active.italic }]}
       aria-pressed={active.italic}
       title="Italic (⌘I)"
       aria-label="Italic"
@@ -140,8 +138,7 @@ function reset() {
     <span class="se-sep" aria-hidden="true"></span>
     <button
       type="button"
-      class="se-btn"
-      class:active={active.h1}
+      class={['se-btn', { active: active.h1 }]}
       aria-pressed={active.h1}
       title="Heading"
       aria-label="Heading"
@@ -150,8 +147,7 @@ function reset() {
     </button>
     <button
       type="button"
-      class="se-btn"
-      class:active={active.h2}
+      class={['se-btn', { active: active.h2 }]}
       aria-pressed={active.h2}
       title="Subheading"
       aria-label="Subheading"
@@ -172,7 +168,9 @@ function reset() {
       <button
         type="button"
         class="se-done"
-        onclick={() => (editMode.value = false)}>Done</button>
+        onclick={() => (editMode.value = false)}>
+        Done
+      </button>
     </div>
   </div>
 

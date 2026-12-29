@@ -24,13 +24,14 @@ let {
 <Dialog open={open} onOpenChange={(d) => (open = d.open)}>
   <Portal>
     <Dialog.Backdrop
-      class="cs-scrim fixed inset-0 z-40 bg-surface-950/40 xl:hidden" />
+      class="cs-scrim bg-surface-950/40 fixed inset-0 z-40 xl:hidden" />
     <Dialog.Positioner class="fixed inset-x-0 top-0 z-50 xl:hidden">
       <Dialog.Content
-        class="cs-sheet rounded-b-2xl border-b border-surface-200-800 bg-surface-100-900 pt-[env(safe-area-inset-top)] shadow-xl outline-none">
+        class="cs-sheet border-surface-200-800 bg-surface-100-900 rounded-b-2xl border-b pt-[env(safe-area-inset-top)] shadow-xl outline-none">
         <div class="flex items-center justify-between px-4 pt-3">
-          <Dialog.Title class="eyebrow text-surface-800-200"
-            >Settings</Dialog.Title>
+          <Dialog.Title class="eyebrow text-surface-800-200">
+            Settings
+          </Dialog.Title>
           <Dialog.CloseTrigger
             class="btn-icon preset-tonal-surface"
             aria-label="Close settings">
@@ -56,8 +57,8 @@ let {
           </div>
         </div>
 
-        <div class="mx-4 mt-3 border-t border-surface-200-800"></div>
-        <span class="eyebrow px-4 pt-3 text-surface-800-200">Specimen</span>
+        <div class="border-surface-200-800 mx-4 mt-3 border-t"></div>
+        <span class="eyebrow text-surface-800-200 px-4 pt-3">Specimen</span>
         <Controls inSheet category={category} />
       </Dialog.Content>
     </Dialog.Positioner>

@@ -21,28 +21,28 @@ import {
   placeFonts,
   seedBracket,
   getFontByFamily
-} from '$lib';
+} from '#lib';
 import {
   SegmentedControl,
   Dialog,
   Portal,
   Popover
 } from '@skeletonlabs/skeleton-svelte';
-import type { Tournament, MatchupResult, Matchup, Round } from '$lib/game';
-import type { Font, FontCategory } from '$lib/fonts';
-import { base } from '$app/paths';
-import { lazyFont } from '$lib/lazyFont';
-import { CATEGORIES, categoryLabel } from '$lib/categories';
-import { FEATURED } from '$lib/featured';
-import { quickRoster, fullRoster } from '$lib/roster';
-import { specimenFor } from '$lib/specimenContent';
+import type { Tournament, MatchupResult, Matchup, Round } from '#lib/game.ts';
+import type { Font, FontCategory } from '#lib/fonts.ts';
+import { asset } from '$app/paths';
+import { lazyFont } from '#lib/lazyFont.ts';
+import { CATEGORIES, categoryLabel } from '#lib/categories.ts';
+import { FEATURED } from '#lib/featured.ts';
+import { quickRoster, fullRoster } from '#lib/roster.ts';
+import { specimenFor } from '#lib/specimenContent.ts';
 import {
   downloadElement,
   shareElement,
   renderElementToImage,
   canShareFiles
-} from '$lib/captureImage';
-import { toaster } from '$lib/toaster';
+} from '#lib/captureImage.ts';
+import { toaster } from '#lib/toaster.ts';
 import {
   menuOpen,
   showName,
@@ -52,7 +52,7 @@ import {
   editMode,
   hasPlayed,
   DEFAULT_TEXT
-} from '$lib/store.svelte';
+} from '#lib/store.svelte.ts';
 
 let { data } = $props();
 
@@ -462,15 +462,16 @@ function fitBracket(host: HTMLDivElement) {
     class="btn-group preset-outlined-surface-500 flex w-full">
     <SegmentedControl.Item
       value="quick"
-      class="btn btn-sm flex-1 cursor-pointer data-[state=checked]:preset-filled-primary-500">
+      class="btn btn-sm data-[state=checked]:preset-filled-primary-500 flex-1 cursor-pointer">
       <SegmentedControl.ItemText>Top {quickSize}</SegmentedControl.ItemText>
       <SegmentedControl.ItemHiddenInput />
     </SegmentedControl.Item>
     <SegmentedControl.Item
       value="full"
-      class="btn btn-sm flex-1 cursor-pointer data-[state=checked]:preset-filled-primary-500">
-      <SegmentedControl.ItemText
-        >Full {fullRosterSize}</SegmentedControl.ItemText>
+      class="btn btn-sm data-[state=checked]:preset-filled-primary-500 flex-1 cursor-pointer">
+      <SegmentedControl.ItemText>
+        Full {fullRosterSize}
+      </SegmentedControl.ItemText>
       <SegmentedControl.ItemHiddenInput />
     </SegmentedControl.Item>
   </SegmentedControl>
@@ -489,9 +490,10 @@ function fitBracket(host: HTMLDivElement) {
           </WinnerBadge>
         </div>
       {:else}
-        <div class="bracket-round" class:first-round={index === 0}>
+        <div class={['bracket-round', { 'first-round': index === 0 }]}>
           {#each round as bracket (bracket)}
-            <div class="font-bracket" class:active={bracket === currentBracket}>
+            <div
+              class={['font-bracket', { active: bracket === currentBracket }]}>
               {#each bracket.players as font (font.family)}
                 <PlayerBadge
                   class={bracket.winner?.family == font.family
@@ -531,19 +533,20 @@ function fitBracket(host: HTMLDivElement) {
   <div class="mb-3 flex shrink-0 items-center gap-4">
     <span class="shrink-0 text-sm font-semibold">{roundLabel}</span>
     <div
-      class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-surface-300-700"
+      class="bg-surface-300-700 h-1.5 min-w-0 flex-1 overflow-hidden rounded-full"
       role="progressbar"
       aria-label="Tournament progress"
       aria-valuenow={picksMade}
       aria-valuemin={0}
       aria-valuemax={totalPicks}>
       <div
-        class="h-full rounded-full bg-primary-500 transition-[width] duration-300 ease-out"
+        class="bg-primary-500 h-full rounded-full transition-[width] duration-300 ease-out"
         style="width: {Math.round(progress * 100)}%">
       </div>
     </div>
-    <span class="shrink-0 text-sm tabular-nums text-surface-800-200"
-      >{fontsLeft} left</span>
+    <span class="text-surface-800-200 shrink-0 text-sm tabular-nums">
+      {fontsLeft} left
+    </span>
     <Popover positioning={{ placement: 'bottom-end' }}>
       <Popover.Trigger class="btn btn-sm preset-tonal-surface shrink-0 gap-1.5">
         <Icon name="settings" size={16} />
@@ -553,7 +556,7 @@ function fitBracket(host: HTMLDivElement) {
       <Portal>
         <Popover.Positioner>
           <Popover.Content
-            class="card z-50 w-80 border border-surface-200-800 bg-surface-100-900 shadow-xl">
+            class="card border-surface-200-800 bg-surface-100-900 z-50 w-80 border shadow-xl">
             <Controls inSheet category={selectedCategory} />
           </Popover.Content>
         </Popover.Positioner>
@@ -572,7 +575,7 @@ function fitBracket(host: HTMLDivElement) {
       <p class="text-sm font-semibold lg:text-base">
         Which {categoryLabel(selectedCategory)} font do you prefer?
       </p>
-      <p class="mt-0.5 text-xs text-surface-800-200">
+      <p class="text-surface-800-200 mt-0.5 text-xs">
         Pick a winner each round until one font is crowned.
       </p>
     </div>
@@ -601,14 +604,14 @@ function fitBracket(host: HTMLDivElement) {
           {@render modeToggle()}
         </div>
       {/if}
-      <button class="btn w-full preset-tonal-surface gap-2" onclick={startGame}>
+      <button class="btn preset-tonal-surface w-full gap-2" onclick={startGame}>
         <Icon name="reset" size={17} />
         <span>Restart game</span>
       </button>
       {#if game?.rounds.length}
         <!-- The bracket is supporting context, not the primary task. Keep it
              available without making its dense tree dominate the rail. -->
-        <details class="group border-t border-surface-200-800 pt-3">
+        <details class="group border-surface-200-800 border-t pt-3">
           <summary
             class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold select-none [&::-webkit-details-marker]:hidden">
             <span>Bracket overview</span>
@@ -627,7 +630,7 @@ function fitBracket(host: HTMLDivElement) {
     </Sidebar>
   {/snippet}
 
-  <div class="h-full overflow-hidden bg-surface-50-950">
+  <div class="bg-surface-50-950 h-full overflow-hidden">
     <h1 class="sr-only">TypefaceOff: pick your favorite font</h1>
     {#if duel}
       {#if textEditing}
@@ -646,13 +649,16 @@ function fitBracket(host: HTMLDivElement) {
           {#if editMode.value}
             <!-- Friendly heads-up: tapping types now, not picks. One tap out. -->
             <div
-              class="mb-2 flex shrink-0 items-center gap-2 rounded-lg preset-tonal-primary px-3 py-2 text-sm">
+              class="preset-tonal-primary mb-2 flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm">
               <Icon name="edit" size={16} />
-              <span class="flex-1 leading-snug"
-                >Edit mode: type your sample, and it shows in every matchup.</span>
+              <span class="flex-1 leading-snug">
+                Edit mode: type your sample, and it shows in every matchup.
+              </span>
               <button
                 class="btn btn-sm preset-filled-primary-500 shrink-0"
-                onclick={() => (editMode.value = false)}>Done editing</button>
+                onclick={() => (editMode.value = false)}>
+                Done editing
+              </button>
             </div>
           {/if}
           <!-- collapsible: category filter + bracket size. Each on its own row,
@@ -681,10 +687,11 @@ function fitBracket(host: HTMLDivElement) {
                 aria-pressed={editMode.value}
                 onclick={() => (editMode.value = !editMode.value)}>
                 <Icon name="edit" size={16} />
-                <span
-                  >{editMode.value
+                <span>
+                  {editMode.value
                     ? 'Editing your sample'
-                    : 'Type your own sample'}</span>
+                    : 'Type your own sample'}
+                </span>
               </button>
             </div>
           {/if}
@@ -706,19 +713,20 @@ function fitBracket(host: HTMLDivElement) {
               <span>{topCollapsed.value ? 'Show' : 'Hide'}</span>
             </button>
             <div
-              class="h-2 flex-1 overflow-hidden rounded-full bg-surface-300-700"
+              class="bg-surface-300-700 h-2 flex-1 overflow-hidden rounded-full"
               role="progressbar"
               aria-label="Tournament progress"
               aria-valuenow={picksMade}
               aria-valuemin={0}
               aria-valuemax={totalPicks}>
               <div
-                class="h-full rounded-full bg-primary-500 transition-[width] duration-300 ease-out"
+                class="bg-primary-500 h-full rounded-full transition-[width] duration-300 ease-out"
                 style="width: {Math.round(progress * 100)}%">
               </div>
             </div>
-            <span class="shrink-0 text-xs tabular-nums opacity-60"
-              >{picksMade}/{totalPicks}</span>
+            <span class="shrink-0 text-xs tabular-nums opacity-60">
+              {picksMade}/{totalPicks}
+            </span>
             <!-- Specimen-settings trigger, foregrounding font size (the most-fiddled
                control): a clearly-bordered pill with the sliders icon + current
                size, so it reads as a tappable control, not a status readout. -->
@@ -729,12 +737,14 @@ function fitBracket(host: HTMLDivElement) {
               aria-expanded={controlsOpen}
               aria-label="Specimen settings, text size {fontSize.value}">
               <Icon name="sliders" size={15} />
-              <span class="font-semibold leading-none" aria-hidden="true"
-                ><span class="text-[1.05em]">A</span><span class="text-[0.8em]"
-                  >a</span
-                ></span>
-              <span class="text-xs tabular-nums opacity-80"
-                >{fontSize.value}px</span>
+              <span class="leading-none font-semibold" aria-hidden="true">
+                <span class="text-[1.05em]">A</span><span class="text-[0.8em]">
+                  a
+                </span>
+              </span>
+              <span class="text-xs tabular-nums opacity-80">
+                {fontSize.value}px
+              </span>
             </button>
             {#if game?.rounds.length}
               <button
@@ -785,8 +795,9 @@ function fitBracket(host: HTMLDivElement) {
                 bind:this={leftButton}
                 class="btn preset-filled-primary-500 shrink-0 self-center shadow-xl"
                 aria-label="Choose left font, or press the left arrow key"
-                onclick={() => chooseWinner(duel.players[0], leftButton)}
-                >Choose <kbd class="kbd" aria-hidden="true">⇽</kbd></button>
+                onclick={() => chooseWinner(duel.players[0], leftButton)}>
+                Choose <kbd class="kbd" aria-hidden="true">⇽</kbd>
+              </button>
             </div>
             <div class="relative flex h-full flex-col gap-3">
               <FontHeader font={duel.players[1]} />
@@ -802,14 +813,15 @@ function fitBracket(host: HTMLDivElement) {
                 bind:this={rightButton}
                 class="btn preset-filled-primary-500 shrink-0 self-center shadow-xl"
                 aria-label="Choose right font, or press the right arrow key"
-                onclick={() => chooseWinner(duel.players[1], rightButton)}
-                >Choose <kbd class="kbd" aria-hidden="true">⇾</kbd></button>
+                onclick={() => chooseWinner(duel.players[1], rightButton)}>
+                Choose <kbd class="kbd" aria-hidden="true">⇾</kbd>
+              </button>
             </div>
           </div>
         </div>
       {/if}
     {:else if champion}
-      <div class="h-full overflow-auto bg-surface-50-950">
+      <div class="bg-surface-50-950 h-full overflow-auto">
         <div class="min-h-full px-6 py-10 lg:py-14">
           <div
             class="mx-auto flex max-w-3xl flex-col items-center gap-7 text-center">
@@ -821,7 +833,7 @@ function fitBracket(host: HTMLDivElement) {
                  the champion's name, so alt="" keeps it out of the a11y tree. -->
             <img
               class="h-14 w-auto shrink-0"
-              src="{base}/trophy.png"
+              src={asset('trophy.png')}
               alt=""
               width="395"
               height="440" />
@@ -915,7 +927,7 @@ function fitBracket(host: HTMLDivElement) {
                  heading it competed with the champion's own letterforms, and it
                  sat over the trophy wash at well under AA. -->
             <p
-              class="max-w-[48ch] text-sm leading-relaxed text-pretty text-surface-800-200">
+              class="text-surface-800-200 max-w-[48ch] text-sm leading-relaxed text-pretty">
               For mastering the art of bézier curve pageantry, where serifs and
               counters stand heroic and triumphant in the tumultuous tournament
               of type.
@@ -927,11 +939,13 @@ function fitBracket(host: HTMLDivElement) {
                  start over, pick a different matchup, or review the bracket.
                  Last in the column: read the result, then decide what's next. -->
             <div
-              class="flex w-full flex-col gap-3 rounded-lg border border-surface-200-800 p-4 lg:hidden">
+              class="border-surface-200-800 flex w-full flex-col gap-3 rounded-lg border p-4 lg:hidden">
               <div class="flex flex-wrap justify-center gap-2">
                 <button
                   class="btn preset-filled-primary-500"
-                  onclick={startGame}>Play again</button>
+                  onclick={startGame}>
+                  Play again
+                </button>
                 {#if game?.rounds.length}
                   <button
                     class="btn preset-tonal-surface"
@@ -964,12 +978,12 @@ function fitBracket(host: HTMLDivElement) {
      desktop even if `showBracket` were somehow set there. -->
 <Dialog open={showBracket} onOpenChange={(d) => (showBracket = d.open)}>
   <Portal>
-    <Dialog.Backdrop class="fixed inset-0 z-40 bg-surface-950/40 xl:hidden" />
+    <Dialog.Backdrop class="bg-surface-950/40 fixed inset-0 z-40 xl:hidden" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex xl:hidden">
       <Dialog.Content
-        class="flex h-full w-full flex-col bg-surface-50-950 pt-[env(safe-area-inset-top)] outline-none">
+        class="bg-surface-50-950 flex h-full w-full flex-col pt-[env(safe-area-inset-top)] outline-none">
         <div
-          class="flex shrink-0 items-center justify-between border-b border-surface-200-800 bg-surface-100-900 p-4">
+          class="border-surface-200-800 bg-surface-100-900 flex shrink-0 items-center justify-between border-b p-4">
           <Dialog.Title class="font-semibold">Bracket</Dialog.Title>
           <Dialog.CloseTrigger
             class="btn-icon preset-tonal-surface"
@@ -985,13 +999,15 @@ function fitBracket(host: HTMLDivElement) {
              invited mis-taps. Reachable in both orientations via the toolbar's
              bracket button. Restarting returns you straight to the fresh duel. -->
         <div
-          class="shrink-0 border-t border-surface-200-800 bg-surface-100-900 p-4">
+          class="border-surface-200-800 bg-surface-100-900 shrink-0 border-t p-4">
           <button
-            class="btn w-full preset-filled-primary-500"
+            class="btn preset-filled-primary-500 w-full"
             onclick={() => {
               startGame();
               showBracket = false;
-            }}>Restart game</button>
+            }}>
+            Restart game
+          </button>
         </div>
       </Dialog.Content>
     </Dialog.Positioner>

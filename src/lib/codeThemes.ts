@@ -5,7 +5,8 @@
 // CodePreview), so picking a theme re-skins the whole editor, not just the syntax.
 //
 // `bg`/`fg` are the themes' real editor.background / editor.foreground, read from
-// `@shikijs/themes`. `id` must be a theme bundled into shikiHighlighter.ts.
+// `@shikijs/themes`. Each `id` also needs a loader in
+// shikiHighlighter.ts (type-checked).
 export type CodeTheme = {
   id: string;
   label: string;
@@ -13,7 +14,7 @@ export type CodeTheme = {
   fg: string;
 };
 
-export const CODE_THEMES: CodeTheme[] = [
+export const CODE_THEMES = [
   { id: 'dark-plus', label: 'Dark+', bg: '#1E1E1E', fg: '#D4D4D4' },
   { id: 'light-plus', label: 'Light+', bg: '#FFFFFF', fg: '#000000' },
   { id: 'github-dark', label: 'GitHub Dark', bg: '#24292e', fg: '#e1e4e8' },
@@ -36,9 +37,11 @@ export const CODE_THEMES: CodeTheme[] = [
   },
   { id: 'vitesse-dark', label: 'Vitesse Dark', bg: '#121212', fg: '#dbd7caee' },
   { id: 'tokyo-night', label: 'Tokyo Night', bg: '#1a1b26', fg: '#a9b1d6' }
-];
+] as const satisfies readonly CodeTheme[];
 
-export const DEFAULT_CODE_THEME = 'dark-plus';
+export type CodeThemeId = (typeof CODE_THEMES)[number]['id'];
+
+export const DEFAULT_CODE_THEME: CodeThemeId = 'dark-plus';
 
 export function codeThemeById(id: string): CodeTheme {
   return CODE_THEMES.find((t) => t.id === id) ?? CODE_THEMES[0];

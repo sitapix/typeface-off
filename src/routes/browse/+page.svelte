@@ -13,12 +13,12 @@ import {
   CategoryFilter,
   ListEmptyState,
   getFontByFamily
-} from '$lib';
-import { filterFonts } from '$lib/filterFonts';
+} from '#lib';
+import { filterFonts } from '#lib/filterFonts.ts';
 import {
   CATEGORY_FILTERS,
   type CategoryFilter as CategoryValue
-} from '$lib/categories';
+} from '#lib/categories.ts';
 import {
   fontSize,
   fontFamily,
@@ -27,7 +27,7 @@ import {
   ligatures,
   editMode,
   DEFAULT_TEXT
-} from '$lib/store.svelte';
+} from '#lib/store.svelte.ts';
 
 let { data } = $props();
 
@@ -100,16 +100,18 @@ const textEditing = $derived(
   {#if textEditing}
     <!-- edit mode: the one editable specimen (SSOT); read-only specimens
          elsewhere update live as you type. -->
-    <div class="h-full bg-surface-50-950 p-4">
+    <div class="bg-surface-50-950 h-full p-4">
       <h1 class="sr-only">Edit your sample</h1>
       <SpecimenEditor seedHtml={DEFAULT_TEXT} class="h-full" />
     </div>
   {:else}
-    <div class="preview-shell h-full bg-surface-50-950 p-3 sm:p-4">
+    <div class="preview-shell bg-surface-50-950 h-full p-3 sm:p-4">
       <h1 class="sr-only">Browse fonts</h1>
       <div
-        class="preview-grid grid h-full min-h-0 gap-3 sm:gap-4"
-        class:has-compare={Boolean(fontFamilyRight.value)}>
+        class={[
+          'preview-grid grid h-full min-h-0 gap-3 sm:gap-4',
+          { 'has-compare': Boolean(fontFamilyRight.value) }
+        ]}>
         <div class="flex min-h-0">
           <FontColumn
             font={getFontByFamily(fontFamily.value)}
@@ -124,8 +126,9 @@ const textEditing = $derived(
               ligatures={ligatures.value} />
             <button
               class="btn btn-sm preset-tonal-surface shrink-0 self-center"
-              onclick={() => (fontFamilyRight.value = '')}
-              >Clear comparison</button>
+              onclick={() => (fontFamilyRight.value = '')}>
+              Clear comparison
+            </button>
           </div>
         {/if}
       </div>

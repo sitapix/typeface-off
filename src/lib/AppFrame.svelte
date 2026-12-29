@@ -2,7 +2,7 @@
 import type { Snippet } from 'svelte';
 import ResizeHandle from './ResizeHandle.svelte';
 import BottomNav from './BottomNav.svelte';
-import { sidebarWidth } from '$lib/store.svelte';
+import { sidebarWidth } from '#lib/store.svelte.ts';
 
 // Layout shell replacing Skeleton v2's <AppShell> (removed in v3/v4):
 // sticky app header, optional left sidebar (the Sidebar component handles its
@@ -32,8 +32,9 @@ let {
 <div class="flex h-full min-h-0 flex-col overflow-hidden">
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-primary-500 focus:px-4 focus:py-2 focus:text-primary-contrast-500"
-    >Skip to content</a>
+    class="focus:bg-primary-500 focus:text-primary-contrast-500 sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:px-4 focus:py-2">
+    Skip to content
+  </a>
   {#if header}
     <header class="z-30 shrink-0 {headerClass}">{@render header()}</header>
   {/if}

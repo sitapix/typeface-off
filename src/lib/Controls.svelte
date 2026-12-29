@@ -13,10 +13,10 @@ import {
   DEFAULT_TEXT,
   isCustomPreview,
   codeSample
-} from '$lib/store.svelte';
-import { DEFAULT_CODE } from '$lib/codeSample';
-import { SPECIMEN_SCHEMES } from '$lib/specimenSchemes';
-import { CODE_THEMES } from '$lib/codeThemes';
+} from '#lib/store.svelte.ts';
+import { DEFAULT_CODE } from '#lib/codeSample.ts';
+import { SPECIMEN_SCHEMES } from '#lib/specimenSchemes.ts';
+import { CODE_THEMES } from '#lib/codeThemes.ts';
 
 // `inSheet` = rendered inside the mobile ControlsSheet overlay, which owns the
 // surface — so drop the inline bar's border/background and stack the groups with
@@ -79,25 +79,27 @@ function resetSample() {
     {#each SPECIMEN_SCHEMES as s, i (s.id)}
       <button
         type="button"
-        class="specimen-swatch"
-        class:selected={specimenScheme.value === i}
+        class={['specimen-swatch', { selected: specimenScheme.value === i }]}
         style="background:{s.bg}; color:{s.fg};"
         aria-pressed={specimenScheme.value === i}
         aria-label={s.label}
         title={s.label}
-        onclick={() => (specimenScheme.value = i)}>Aa</button>
+        onclick={() => (specimenScheme.value = i)}>
+        Aa
+      </button>
     {/each}
   {:else}
     {#each CODE_THEMES as t (t.id)}
       <button
         type="button"
-        class="specimen-swatch"
-        class:selected={codeTheme.value === t.id}
+        class={['specimen-swatch', { selected: codeTheme.value === t.id }]}
         style="background:{t.bg}; color:{t.fg};"
         aria-pressed={codeTheme.value === t.id}
         aria-label={t.label}
         title={t.label}
-        onclick={() => (codeTheme.value = t.id)}>Aa</button>
+        onclick={() => (codeTheme.value = t.id)}>
+        Aa
+      </button>
     {/each}
   {/if}
 {/snippet}
@@ -136,7 +138,7 @@ function resetSample() {
        never a wall) and the size slider sits below it — both always visible. The
        toggles and the secondary swatch set live in the "more" popover. -->
   <div
-    class="flex flex-col gap-2 border-b border-surface-200-800 bg-surface-100-900 px-3 py-2 lg:flex-row lg:items-center lg:gap-4 lg:px-4">
+    class="border-surface-200-800 bg-surface-100-900 flex flex-col gap-2 border-b px-3 py-2 lg:flex-row lg:items-center lg:gap-4 lg:px-4">
     <div class="flex min-w-0 items-center gap-2 lg:flex-1">
       <div
         class="swatch-scroll flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto"
@@ -155,13 +157,13 @@ function resetSample() {
         <Portal>
           <Popover.Positioner>
             <Popover.Content
-              class="card z-50 flex w-64 flex-col gap-3 border border-surface-200-800 bg-surface-100-900 p-3 shadow-xl">
+              class="card border-surface-200-800 bg-surface-100-900 z-50 flex w-64 flex-col gap-3 border p-3 shadow-xl">
               <div class="flex flex-col gap-2">
                 {@render toggles()}
               </div>
               {#if secondaryKind}
                 <div
-                  class="flex flex-col gap-1.5 border-t border-surface-200-800 pt-3">
+                  class="border-surface-200-800 flex flex-col gap-1.5 border-t pt-3">
                   <span class="text-sm">Code theme</span>
                   <div
                     class="flex flex-wrap items-center gap-1.5"
@@ -181,8 +183,8 @@ function resetSample() {
 {:else}
   <div
     class={inSheet
-      ? 'flex flex-col gap-4 px-4 pb-4 pt-2'
-      : 'flex flex-row flex-wrap items-center gap-x-4 gap-y-2 border-b border-surface-200-800 bg-surface-100-900 px-4 py-2'}>
+      ? 'flex flex-col gap-4 px-4 pt-2 pb-4'
+      : 'border-surface-200-800 bg-surface-100-900 flex flex-row flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-2'}>
     {@render toggles()}
 
     <!-- Specimen colour scheme: each swatch is the actual fg-on-bg pair, so you

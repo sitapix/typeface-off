@@ -1,21 +1,19 @@
 <script lang="ts">
 import '../app.css';
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 import { Toast } from '@skeletonlabs/skeleton-svelte';
-import { Icon, fonts } from '$lib';
-import { buildFontFaceCss } from '$lib/fontFaces';
-import { toaster } from '$lib/toaster';
+import { Icon, fonts } from '#lib';
+import { toaster } from '#lib/toaster.ts';
 
 let { children } = $props();
 
 // Loading strategy (fonts.ts is the single source of truth):
 //  • Bunny  → ONE combined stylesheet (covers the popular families, uses
 //             unicode-range so each woff2 is fetched lazily).
-//  • Fontsource & local → inline @font-face pointing at static files (jsDelivr
-//             for Fontsource via its `faces`, /static for local). This means
-//             ZERO extra stylesheet requests, and the browser lazy-loads each
-//             woff2 only when that font is actually rendered. Scales to any
-//             number of fonts without slowing first paint.
+//  • Fontsource & local → one prerendered stylesheet (/font-faces.css) of
+//             @font-face rules pointing at jsDelivr / static files. Shared and
+//             cached across pages instead of inlined (~40 KB) into each one; the
+//             browser lazy-loads each woff2 only when that font is rendered.
 // Bunny's v1 /css endpoint takes ONE pipe-separated family list
 // (?family=A|B|C) — NOT repeated &family= params (that's the /css2 syntax, which
 // /css silently ignores past the first family, leaving every font but the first
@@ -37,8 +35,6 @@ const bunnyHref =
     })
     .join('|') +
   '&display=swap';
-
-const faceCss = buildFontFaceCss(fonts, base);
 </script>
 
 <svelte:head>
@@ -58,10 +54,7 @@ const faceCss = buildFontFaceCss(fonts, base);
   <link
     rel="stylesheet"
     href="https://fonts.bunny.net/css?family=Poppins:400,600,700&display=swap" />
-  {#if faceCss}
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-    {@html `<style>${faceCss}</style>`}
-  {/if}
+  <link rel="stylesheet" href={resolve('/font-faces.css')} />
 </svelte:head>
 
 {@render children()}
@@ -76,22 +69,24 @@ const faceCss = buildFontFaceCss(fonts, base);
      the tone reads at a glance. -->
 <Toast.Group toaster={toaster}>
   {#snippet children(toast)}
-    {@const tone =
+    {const tone = $derived(
       toast.type === 'success'
         ? 'preset-filled-success-500'
         : toast.type === 'error'
           ? 'preset-filled-error-500'
           : toast.type === 'warning'
             ? 'preset-filled-warning-500'
-            : 'preset-filled-surface-100-900'}
+            : 'preset-filled-surface-100-900'
+    )}
     <Toast
       toast={toast}
       class="card flex max-w-sm items-start gap-3 p-3 pr-2 shadow-xl {tone}">
       <Toast.Message class="flex-1">
         <Toast.Title class="font-semibold">{toast.title}</Toast.Title>
         {#if toast.description}
-          <Toast.Description class="text-sm opacity-90"
-            >{toast.description}</Toast.Description>
+          <Toast.Description class="text-sm opacity-90">
+            {toast.description}
+          </Toast.Description>
         {/if}
       </Toast.Message>
       <Toast.CloseTrigger

@@ -35,4 +35,4 @@ Edit `scripts/fonts.yaml`, then run `npm run fonts:all`. Use `google:` for Bunny
 Prerendered static via `adapter-static`, served on GitHub Pages.
 
 - **User/org page or custom domain** (served at the root): `npm run build`.
-- **Project page** (served under `/REPO`): `BASE_PATH=/REPO npm run build`. The base path is wired in `svelte.config.js`, and asset and `@font-face` URLs pick up the prefix automatically, so a local font's `src` must be root-relative (`/fonts/MyFont.woff2`). A `static/.nojekyll` ships so Pages serves the `_app/` directory.
+- **Project page** (served under `/REPO`): `BASE_PATH=/REPO npm run build`. The base path is wired in `vite.config.ts`, and asset and `@font-face` URLs pick up the prefix automatically, so a local font's `src` must be root-relative (`/fonts/MyFont.woff2`). A `static/.nojekyll` ships so Pages serves the `_app/` directory.

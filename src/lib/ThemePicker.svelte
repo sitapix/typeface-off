@@ -49,22 +49,23 @@ $effect(() => {
   <Portal>
     <Menu.Positioner>
       <Menu.Content
-        class="z-50 flex max-h-[70vh] w-56 flex-col gap-0.5 overflow-y-auto rounded-lg border border-surface-200-800 bg-surface-100-900 p-1.5 shadow-xl focus:outline-none">
+        class="border-surface-200-800 bg-surface-100-900 z-50 flex max-h-[70vh] w-56 flex-col gap-0.5 overflow-y-auto rounded-lg border p-1.5 shadow-xl focus:outline-none">
         {#each themes as t (t.id)}
           <Menu.OptionItem
             type="radio"
             value={t.id}
             checked={theme.value === t.id}
-            class="flex w-full cursor-pointer select-none items-center gap-2.5 rounded px-2.5 py-2 text-sm data-[highlighted]:preset-tonal-surface data-[state=checked]:preset-tonal-primary">
+            class="data-[highlighted]:preset-tonal-surface data-[state=checked]:preset-tonal-primary flex w-full cursor-pointer items-center gap-2.5 rounded px-2.5 py-2 text-sm select-none">
             <span
               data-theme={t.id}
-              class="flex shrink-0 overflow-hidden rounded-full border border-surface-300-700">
-              <span class="size-3.5 bg-primary-500"></span>
-              <span class="size-3.5 bg-secondary-500"></span>
-              <span class="size-3.5 bg-tertiary-500"></span>
+              class="border-surface-300-700 flex shrink-0 overflow-hidden rounded-full border">
+              <span class="bg-primary-500 size-3.5"></span>
+              <span class="bg-secondary-500 size-3.5"></span>
+              <span class="bg-tertiary-500 size-3.5"></span>
             </span>
-            <Menu.ItemText class="flex-1 whitespace-nowrap"
-              >{t.name}</Menu.ItemText>
+            <Menu.ItemText class="flex-1 whitespace-nowrap">
+              {t.name}
+            </Menu.ItemText>
             <Menu.ItemIndicator class="shrink-0">
               <Icon name="check" size={16} />
             </Menu.ItemIndicator>

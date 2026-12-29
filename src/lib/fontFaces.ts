@@ -11,8 +11,8 @@ export function faceFormat(src: string): string {
 /**
  * Prefix a root-relative app path (e.g. `/fonts/x.woff2`) with the SvelteKit
  * `base` so it resolves under a subpath (GitHub Pages project site). Absolute
- * URLs (`https://…`, protocol-relative) are returned untouched. Used for both
- * `@font-face` sources and self-hosted Visit/Download link hrefs.
+ * URLs (`https://…`) are returned untouched. Used for `@font-face` sources;
+ * links in markup go through `staticUrl` instead.
  */
 export function withBase(path: string, base = ''): string {
   return path.startsWith('/') ? `${base}${path}` : path;
@@ -21,8 +21,8 @@ export function withBase(path: string, base = ''): string {
 /**
  * Build one inline `<style>`-ready string of `@font-face` rules for every font
  * that carries `faces` (Fontsource static files + self-hosted local fonts).
- * `base` is SvelteKit's configured base path. Pure — used by the root layout
- * and unit tested.
+ * `base` is SvelteKit's configured base path. Pure — used by the
+ * /font-faces.css route and unit tested.
  */
 export function buildFontFaceCss(fonts: Font[], base = ''): string {
   return fonts

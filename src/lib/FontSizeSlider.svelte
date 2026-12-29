@@ -1,6 +1,6 @@
 <script lang="ts">
 import { Slider } from '@skeletonlabs/skeleton-svelte';
-import { fontSize } from '$lib/store.svelte';
+import { fontSize } from '#lib/store.svelte.ts';
 
 // Shared specimen font-size control: a precise number field plus a Skeleton
 // Slider, both bound to the `fontSize` store. Used in the Controls bar and in
@@ -52,12 +52,12 @@ let {
     aria-label={['Font size']}
     class={compact ? 'min-w-0 flex-1' : 'min-w-32 flex-1 lg:max-w-60'}>
     <Slider.Control class="relative flex items-center py-2">
-      <Slider.Track class="h-1.5 flex-1 rounded-full bg-surface-300-700">
-        <Slider.Range class="h-full rounded-full bg-primary-500" />
+      <Slider.Track class="bg-surface-300-700 h-1.5 flex-1 rounded-full">
+        <Slider.Range class="bg-primary-500 h-full rounded-full" />
       </Slider.Track>
       <Slider.Thumb
         index={0}
-        class="size-4 cursor-grab rounded-full border border-surface-50-950 bg-primary-500 shadow transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2">
+        class="border-surface-50-950 bg-primary-500 focus-visible:ring-primary-500 size-4 cursor-grab rounded-full border shadow transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">
         <Slider.HiddenInput />
       </Slider.Thumb>
     </Slider.Control>

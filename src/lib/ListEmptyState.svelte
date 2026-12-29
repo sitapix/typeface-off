@@ -34,16 +34,16 @@ const noun = $derived(
   class="flex flex-col items-center gap-3 px-4 py-12 text-center"
   role="status">
   <span
-    class="flex size-11 items-center justify-center rounded-full bg-surface-200-800 text-surface-800-200">
+    class="bg-surface-200-800 text-surface-800-200 flex size-11 items-center justify-center rounded-full">
     <Icon name="search" size={22} />
   </span>
   <!-- surface-800-200 is the AA-safe muted token: it clears 4.5:1 body contrast
        on surface-100/900 across all 21 themes (the lighter -700-300 / -600-400
        steps fall under 4.5:1 on the pastel themes, e.g. Catppuccin light). -->
-  <p class="text-pretty text-surface-800-200">
+  <p class="text-surface-800-200 text-pretty">
     {#if trimmed}
       No {noun} match
-      <span class="font-semibold text-surface-900-100">“{trimmed}”</span>.
+      <span class="text-surface-900-100 font-semibold">“{trimmed}”</span>.
     {:else}
       No {noun} to show.
     {/if}

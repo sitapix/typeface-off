@@ -28,10 +28,10 @@ let {
 <Switch
   checked={checked}
   onCheckedChange={(e) => (checked = e.checked)}
-  class="flex cursor-pointer select-none items-start gap-2.5"
+  class="flex cursor-pointer items-start gap-2.5 select-none"
   title={title}>
   <Switch.Control
-    class="mt-0.5 inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-surface-300-700 p-0.5 transition-colors focus-within:ring-2 focus-within:ring-primary-500/50 data-[state=checked]:bg-primary-500">
+    class="bg-surface-300-700 focus-within:ring-primary-500/50 data-[state=checked]:bg-primary-500 mt-0.5 inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors focus-within:ring-2">
     <Switch.Thumb
       class="size-4 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-4" />
   </Switch.Control>
@@ -40,8 +40,9 @@ let {
       {#if children}{@render children()}{:else}{label}{/if}
     </Switch.Label>
     {#if description}
-      <span class="text-xs leading-snug text-surface-800-200"
-        >{description}</span>
+      <span class="text-surface-800-200 text-xs leading-snug">
+        {description}
+      </span>
     {/if}
   </span>
   <Switch.HiddenInput />

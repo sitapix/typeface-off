@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { Snippet } from 'svelte';
-import { menuOpen } from '$lib/store.svelte';
+import { menuOpen } from '#lib/store.svelte.ts';
 
 // `pinned` (optional) stays fixed at the top of the mobile drawer while the rest
 // scrolls — e.g. Browse pins a live preview of the selected font above the list.
@@ -28,11 +28,12 @@ export function scrollToTop() {
 <aside
   id="app-sidebar"
   aria-label="Sidebar"
-  class={drawer
-    ? 'absolute z-20 flex h-full w-screen min-w-0 flex-col overflow-hidden bg-surface-100-900 shadow-xl transition-[transform,visibility] duration-200 ease-out xl:static xl:visible xl:w-full xl:translate-x-0 xl:shadow-none'
-    : 'hidden h-full w-full min-w-0 flex-col overflow-hidden bg-surface-100-900 xl:flex'}
-  class:-translate-x-full={drawer && !menuOpen.value}
-  class:invisible={drawer && !menuOpen.value}>
+  class={[
+    drawer
+      ? 'bg-surface-100-900 absolute z-20 flex h-full w-screen min-w-0 flex-col overflow-hidden shadow-xl transition-[transform,visibility] duration-200 ease-out xl:visible xl:static xl:w-full xl:translate-x-0 xl:shadow-none'
+      : 'bg-surface-100-900 hidden h-full w-full min-w-0 flex-col overflow-hidden xl:flex',
+    drawer && !menuOpen.value && 'invisible -translate-x-full'
+  ]}>
   {#if pinned}
     <!-- Fixed at the top of the drawer; only when a drawer is actually used (mobile). -->
     <div class="shrink-0 p-4 pb-2 xl:hidden">
@@ -46,19 +47,21 @@ export function scrollToTop() {
     <!-- Keep the attribution in the scroll flow. On short laptops the bracket
          and font list should get the full rail height before this note. -->
     <footer
-      class="mt-auto border-t border-surface-200-800 pt-4 text-xs text-surface-800-200">
+      class="border-surface-200-800 text-surface-800-200 mt-auto border-t pt-4 text-xs">
       Specimen text from <a
-        class="underline decoration-surface-400 underline-offset-2 hover:text-primary-500"
+        class="decoration-surface-400 hover:text-primary-500 underline underline-offset-2"
         href="https://en.wikipedia.org/"
         target="_blank"
-        rel="noopener noreferrer">Wikipedia</a
-      >, licensed
+        rel="noopener noreferrer">
+        Wikipedia
+      </a>, licensed
       <a
-        class="underline decoration-surface-400 underline-offset-2 hover:text-primary-500"
+        class="decoration-surface-400 hover:text-primary-500 underline underline-offset-2"
         href="https://creativecommons.org/licenses/by-sa/4.0/"
         target="_blank"
-        rel="noopener noreferrer">CC BY-SA 4.0</a
-      >.
+        rel="noopener noreferrer">
+        CC BY-SA 4.0
+      </a>.
     </footer>
   </div>
 </aside>

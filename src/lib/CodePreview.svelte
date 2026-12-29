@@ -10,9 +10,9 @@
 // after mount via a browser-only dynamic import (keeps Shiki out of the prerender
 // and the initial bundle, same discipline as snapdom).
 import { tick } from 'svelte';
-import { codeSample, editMode, codeTheme } from '$lib/store.svelte';
-import { DEFAULT_CODE } from '$lib/codeSample';
-import { codeThemeById } from '$lib/codeThemes';
+import { codeSample, editMode, codeTheme } from '#lib/store.svelte.ts';
+import { DEFAULT_CODE } from '#lib/codeSample.ts';
+import { codeThemeById } from '#lib/codeThemes.ts';
 import Icon from './Icon.svelte';
 
 let {

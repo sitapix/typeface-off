@@ -6,14 +6,14 @@
 // in-place SpecimenEditor that replaces the duel in edit mode, not here.
 // `compact` is the stacked mobile duel: each font gets half the screen, so it
 // caps the height and drops the charset rows. Mono uses CodePreview.
-import type { FontCategory } from '$lib/fonts';
+import type { FontCategory } from '#lib/fonts.ts';
 import {
   specimenScheme,
   previewText,
   isCustomPreview
-} from '$lib/store.svelte';
-import { schemeAt } from '$lib/specimenSchemes';
-import { specimenFor, CHARSET } from '$lib/specimenContent';
+} from '#lib/store.svelte.ts';
+import { schemeAt } from '#lib/specimenSchemes.ts';
+import { specimenFor, CHARSET } from '#lib/specimenContent.ts';
 
 let {
   fontFamily = 'Inter',
@@ -70,10 +70,10 @@ const extractStyle = $derived(
         : 'overflow-auto'}"
       style="font-family: '{fontFamily}', {fallback}; font-size: {fontSize}px;">
       <div
-        class="specimen-custom text-pretty {compact
-          ? 'min-h-0 flex-1 overflow-hidden'
-          : ''}"
-        class:compact={compact}
+        class={[
+          'specimen-custom text-pretty',
+          compact && 'compact min-h-0 flex-1 overflow-hidden'
+        ]}
         style="line-height: 1.4;">
         {@html previewText.value}
       </div>
@@ -103,7 +103,7 @@ const extractStyle = $derived(
       style="font-family: '{fontFamily}', {fallback}; font-size: {fontSize}px;">
       <!-- term as hero word → verbatim Wikipedia lead (rich HTML) -->
       <div
-        class="specimen-word font-bold text-balance shrink-0"
+        class="specimen-word shrink-0 font-bold text-balance"
         style="font-size: {fontSize *
           (compact ? 2.2 : 2.6)}px; line-height: 1.04;">
         {specimen.word}

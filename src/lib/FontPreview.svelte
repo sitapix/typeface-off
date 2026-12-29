@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { FontCategory } from '$lib/fonts';
+import type { FontCategory } from '#lib/fonts.ts';
 import NotePreview from './NotePreview.svelte';
 import CodePreview from './CodePreview.svelte';
 import SpecimenPreview from './SpecimenPreview.svelte';

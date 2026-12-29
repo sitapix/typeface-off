@@ -1,7 +1,7 @@
 <script lang="ts">
-import type { Font } from '$lib/fonts';
+import type { Font } from '#lib/fonts.ts';
 import FontPreview from './FontPreview.svelte';
-import { editMode } from '$lib/store.svelte';
+import { editMode } from '#lib/store.svelte.ts';
 
 // Mobile/tablet head-to-head: both fonts fill the screen (top vs bottom), tap
 // the half you prefer to pick it. No scrolling, one tap, both visible at once.
@@ -53,16 +53,16 @@ function pick(i: number, event: MouseEvent) {
 </script>
 
 <div
-  class="font-duel"
-  class:editing={editMode.value}
+  class={['font-duel', { editing: editMode.value }]}
   style="touch-action: manipulation;">
   {#key pairKey}
     {#each players as font, i (font.family)}
       <button
         type="button"
-        class="duel-half"
-        class:picking={picking === i}
-        class:dimmed={picking !== null && picking !== i}
+        class={[
+          'duel-half',
+          { picking: picking === i, dimmed: picking !== null && picking !== i }
+        ]}
         onclick={(e) => pick(i, e)}
         aria-label={i === 0 ? 'Choose first font' : 'Choose second font'}>
         <FontPreview
@@ -85,7 +85,9 @@ function pick(i: number, event: MouseEvent) {
             stroke-width="2.5"
             stroke-linecap="round"
             stroke-linejoin="round"
-            aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
           {showName ? font.family : 'Tap to choose'}
         </span>
       </button>
