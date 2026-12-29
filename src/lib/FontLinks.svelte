@@ -1,8 +1,9 @@
 <script lang="ts">
-import { base } from '$app/paths';
-import type { Font } from '$lib/fonts';
+import { resolve } from '$app/paths';
+import type { Font } from '#lib/fonts.ts';
 import Icon from './Icon.svelte';
 import { fontSlug } from './slug';
+import { staticUrl } from './staticUrl';
 
 // The Visit / Download / (Details) action group, shared by FontHeader, the
 // Browse + detail tables, and the winner certificate. One place so the link
@@ -25,7 +26,7 @@ let {
   /** Drop the family name from the visible labels (just "Visit"/"Download") so
       the group fits one compact row; the aria-labels keep the full text. */
   shortLabels?: boolean;
-  /** Include the "view detail" (maximize) link. */
+  /** Include the "view details" (info) link. */
   details?: boolean;
   /** Text for the detail link when showLabels is on (empty = icon only). */
   detailLabel?: string;
@@ -40,30 +41,33 @@ let {
 <div class="btn-group {groupClass}">
   <a
     class="btn"
-    href={font.siteUrl}
+    href={staticUrl(font.siteUrl)}
     target="_blank"
-    rel="noopener"
+    rel="noopener noreferrer"
     aria-label="Visit {font.family} website">
     <Icon name="external" size={size} />
-    {#if showLabels}<span class={labelClass}
-        >{shortLabels ? 'Visit' : `Visit ${font.family}`}</span
-      >{/if}
+    {#if showLabels}<span class={labelClass}>
+        {shortLabels ? 'Visit' : `Visit ${font.family}`}
+      </span>{/if}
   </a>
-  <a class="btn" href={font.downloadUrl} aria-label="Download {font.family}">
+  <a
+    class="btn"
+    href={staticUrl(font.downloadUrl)}
+    aria-label="Download {font.family}">
     <Icon name="download" size={size} />
-    {#if showLabels}<span class={labelClass}
-        >{shortLabels ? 'Download' : `Download ${font.family}`}</span
-      >{/if}
+    {#if showLabels}<span class={labelClass}>
+        {shortLabels ? 'Download' : `Download ${font.family}`}
+      </span>{/if}
   </a>
   {#if details}
     <a
       class="btn"
-      href="{base}/{fontSlug(font.family)}"
+      href={resolve('/[slug]', { slug: fontSlug(font.family) })}
       aria-label="View {font.family} details">
-      <Icon name="maximize" size={size} />
-      {#if showLabels && detailLabel}<span class={labelClass}
-          >{detailLabel}</span
-        >{/if}
+      <Icon name="info" size={size} />
+      {#if showLabels && detailLabel}<span class={labelClass}>
+          {detailLabel}
+        </span>{/if}
     </a>
   {/if}
 </div>

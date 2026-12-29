@@ -164,6 +164,91 @@ export const localGeneratedFonts: Font[] = [
     "downloadUrl": "https://departuremono.com"
   },
   {
+    "family": "Monocraft",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/Monocraft.woff2"
+      }
+    ],
+    "designer": "Idrees Hassan",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://github.com/IdreesInc/Monocraft",
+    "downloadUrl": "https://github.com/IdreesInc/Monocraft"
+  },
+  {
+    "family": "Miracode",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/Miracode.woff2"
+      }
+    ],
+    "designer": "Idrees Hassan",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://github.com/IdreesInc/Miracode",
+    "downloadUrl": "https://github.com/IdreesInc/Miracode"
+  },
+  {
+    "family": "Hermit",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/Hermit.woff2"
+      }
+    ],
+    "designer": "Pablo Caro",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://pcaro.es/p/hermit/",
+    "downloadUrl": "https://pcaro.es/p/hermit/"
+  },
+  {
+    "family": "Agave",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/Agave-Regular.woff2"
+      }
+    ],
+    "designer": "type agaric",
+    "license": "MIT",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://github.com/blobject/agave",
+    "downloadUrl": "https://github.com/blobject/agave"
+  },
+  {
+    "family": "Annotation Mono",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/AnnotationMono-Regular.woff2"
+      }
+    ],
+    "designer": "Qwerasd",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://github.com/qwerasd205/AnnotationMono",
+    "downloadUrl": "https://github.com/qwerasd205/AnnotationMono"
+  },
+  {
     "family": "Commit Mono",
     "category": "mono",
     "source": "local",
@@ -237,6 +322,96 @@ export const localGeneratedFonts: Font[] = [
     "downloadUrl": "https://kabeech.github.io/serious-shanns/"
   },
   {
+    "family": "Lotion",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/Lotion-Regular.woff2"
+      },
+      {
+        "src": "/fonts/Lotion-RegularItalic.woff2",
+        "style": "italic"
+      }
+    ],
+    "designer": "Nina Belikova",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular",
+      "regularitalic"
+    ],
+    "siteUrl": "https://github.com/ninabelikova/lotion",
+    "downloadUrl": "https://github.com/ninabelikova/lotion"
+  },
+  {
+    "family": "Necto Mono",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/NectoMono-Regular.woff2"
+      }
+    ],
+    "designer": "Marco Condello (Collletttivo)",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://www.collletttivo.it/typefaces/necto-mono",
+    "downloadUrl": "https://www.collletttivo.it/typefaces/necto-mono"
+  },
+  {
+    "family": "Comic Mono",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/ComicMono.woff2"
+      }
+    ],
+    "designer": "dtinth & Shannon Miwa",
+    "license": "MIT",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://github.com/dtinth/comic-mono-font",
+    "downloadUrl": "https://github.com/dtinth/comic-mono-font"
+  },
+  {
+    "family": "Ioskeley Mono",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/IoskeleyMono-Regular.woff2"
+      }
+    ],
+    "designer": "Ahmed Hatem; Iosevka by Belleve Invis",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://github.com/ahatem/IoskeleyMono",
+    "downloadUrl": "https://github.com/ahatem/IoskeleyMono"
+  },
+  {
+    "family": "Comic Shanns Mono",
+    "category": "mono",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/ComicShannsMono-Regular.woff2"
+      }
+    ],
+    "designer": "Shannon Miwa & Jesús González",
+    "license": "MIT",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://github.com/jesusmgg/comic-shanns-mono",
+    "downloadUrl": "https://github.com/jesusmgg/comic-shanns-mono"
+  },
+  {
     "family": "Phlatt Grotesk",
     "category": "sans",
     "source": "local",
@@ -260,12 +435,28 @@ export const localGeneratedFonts: Font[] = [
     "faces": [
       {
         "src": "/fonts/FixelText-Regular.woff2"
+      },
+      {
+        "src": "/fonts/FixelText-Bold.woff2",
+        "weight": "700"
+      },
+      {
+        "src": "/fonts/FixelText-Italic.woff2",
+        "style": "italic"
+      },
+      {
+        "src": "/fonts/FixelText-BoldItalic.woff2",
+        "weight": "700",
+        "style": "italic"
       }
     ],
     "designer": "Alfabravo & MacPaw",
     "license": "OFL-1.1",
     "variants": [
-      "regular"
+      "regular",
+      "700",
+      "regularitalic",
+      "700italic"
     ],
     "siteUrl": "https://github.com/macpaw/Fixel",
     "downloadUrl": "https://github.com/macpaw/Fixel"
@@ -277,12 +468,28 @@ export const localGeneratedFonts: Font[] = [
     "faces": [
       {
         "src": "/fonts/OverusedGrotesk-Regular.woff2"
+      },
+      {
+        "src": "/fonts/OverusedGrotesk-Bold.woff2",
+        "weight": "700"
+      },
+      {
+        "src": "/fonts/OverusedGrotesk-Italic.woff2",
+        "style": "italic"
+      },
+      {
+        "src": "/fonts/OverusedGrotesk-BoldItalic.woff2",
+        "weight": "700",
+        "style": "italic"
       }
     ],
     "designer": "RandomMaerks",
     "license": "OFL-1.1",
     "variants": [
-      "regular"
+      "regular",
+      "700",
+      "regularitalic",
+      "700italic"
     ],
     "siteUrl": "https://github.com/RandomMaerks/Overused-Grotesk",
     "downloadUrl": "https://github.com/RandomMaerks/Overused-Grotesk"
@@ -313,5 +520,55 @@ export const localGeneratedFonts: Font[] = [
     ],
     "siteUrl": "https://www.datto.com/fonts/d-din",
     "downloadUrl": "https://www.datto.com/fonts/d-din"
+  },
+  {
+    "family": "Gidole",
+    "category": "sans",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/Gidole-Regular.woff2"
+      }
+    ],
+    "designer": "Andreas Larsen",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular"
+    ],
+    "siteUrl": "https://github.com/larsenwork/Gidole",
+    "downloadUrl": "https://github.com/larsenwork/Gidole"
+  },
+  {
+    "family": "Linux Libertine",
+    "category": "serif",
+    "source": "local",
+    "faces": [
+      {
+        "src": "/fonts/LinuxLibertine-Regular.woff2"
+      },
+      {
+        "src": "/fonts/LinuxLibertine-Bold.woff2",
+        "weight": "700"
+      },
+      {
+        "src": "/fonts/LinuxLibertine-Italic.woff2",
+        "style": "italic"
+      },
+      {
+        "src": "/fonts/LinuxLibertine-BoldItalic.woff2",
+        "weight": "700",
+        "style": "italic"
+      }
+    ],
+    "designer": "Philipp H. Poll",
+    "license": "OFL-1.1",
+    "variants": [
+      "regular",
+      "700",
+      "regularitalic",
+      "700italic"
+    ],
+    "siteUrl": "https://sourceforge.net/projects/linuxlibertine/",
+    "downloadUrl": "https://sourceforge.net/projects/linuxlibertine/"
   }
 ];

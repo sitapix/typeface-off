@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { Font } from '$lib/fonts';
+import type { Font } from '#lib/fonts.ts';
 import FontHeader from './FontHeader.svelte';
 import FontPreview from './FontPreview.svelte';
 
@@ -10,25 +10,23 @@ let {
   font,
   fontSize = 20,
   ligatures = true,
-  previewClass = 'overflow-hidden rounded-lg',
-  editable = false,
-  text = ''
+  previewClass = 'min-h-0 flex-1 overflow-hidden rounded-lg',
+  class: className = ''
 }: {
   font?: Font;
   fontSize?: number;
   ligatures?: boolean;
   previewClass?: string;
-  editable?: boolean;
-  text?: string;
+  class?: string;
 } = $props();
 </script>
 
-<FontHeader font={font} />
-<FontPreview
-  class={previewClass}
-  fontSize={fontSize}
-  family={font?.family}
-  category={font?.category}
-  ligatures={ligatures}
-  editable={editable}
-  text={text} />
+<div class="flex min-h-0 flex-1 flex-col gap-3 {className}">
+  <FontHeader font={font} />
+  <FontPreview
+    class={previewClass}
+    fontSize={fontSize}
+    family={font?.family}
+    category={font?.category}
+    ligatures={ligatures} />
+</div>

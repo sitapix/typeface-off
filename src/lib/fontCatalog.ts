@@ -2,8 +2,6 @@ import type { Font } from './fonts';
 import generatedFonts from './fonts';
 import { localFonts } from './localFonts';
 import { localGeneratedFonts } from './localFonts.generated';
-import { withBase } from './fontFaces';
-import { base } from '$app/paths';
 
 // Merge self-hosted (local) fonts with the generated Bunny/Fontsource set.
 // Precedence: manual localFonts > YAML-generated local fonts > Bunny/Fontsource
@@ -16,17 +14,12 @@ const localAll: Font[] = [
 ];
 const localFamilies = new Set(localAll.map((f) => f.family));
 
-// Base-prefix self-hosted asset URLs (e.g. /fonts/x.ttf) so the Visit/Download
-// links resolve on a GitHub Pages project site. Absolute http(s) URLs (Bunny /
-// Fontsource) pass through `withBase` unchanged.
+// Self-hosted URLs stay root-relative here (e.g. /fonts/x.ttf); `staticUrl`
+// adds the base path where a link is rendered.
 export const fonts: Font[] = [
   ...localAll,
   ...generatedFonts.filter((f) => !localFamilies.has(f.family))
-].map((f) => ({
-  ...f,
-  siteUrl: withBase(f.siteUrl, base),
-  downloadUrl: withBase(f.downloadUrl, base)
-}));
+];
 
 const byFamily = new Map(fonts.map((f) => [f.family, f]));
 
