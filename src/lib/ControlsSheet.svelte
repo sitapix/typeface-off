@@ -24,10 +24,10 @@ let {
 <Dialog open={open} onOpenChange={(d) => (open = d.open)}>
   <Portal>
     <Dialog.Backdrop
-      class="cs-scrim fixed inset-0 z-40 bg-surface-950/40 lg:hidden" />
-    <Dialog.Positioner class="fixed inset-x-0 top-0 z-50 lg:hidden">
+      class="cs-scrim fixed inset-0 z-40 bg-surface-950/40 xl:hidden" />
+    <Dialog.Positioner class="fixed inset-x-0 top-0 z-50 xl:hidden">
       <Dialog.Content
-        class="cs-sheet rounded-b-2xl border-b border-surface-200-800 bg-surface-100-900 shadow-xl outline-none">
+        class="cs-sheet rounded-b-2xl border-b border-surface-200-800 bg-surface-100-900 pt-[env(safe-area-inset-top)] shadow-xl outline-none">
         <div class="flex items-center justify-between px-4 pt-3">
           <Dialog.Title class="eyebrow text-surface-800-200"
             >Settings</Dialog.Title>

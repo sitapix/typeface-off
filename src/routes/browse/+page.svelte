@@ -92,14 +92,9 @@ const textEditing = $derived(
   {/snippet}
 
   {#snippet pageHeader()}
-    <!-- Desktop: the full one-line controls bar. Mobile: the compact bar that
-         keeps the swatch row + size visible and tucks the toggles away. -->
-    <div class="hidden lg:block">
-      <Controls category={selectedCategory} />
-    </div>
-    <div class="lg:hidden">
-      <Controls compact category={selectedCategory} />
-    </div>
+    <!-- One compact toolbar at every width. The specimen scheme and size stay
+         visible; lower-frequency toggles live behind the options button. -->
+    <Controls compact category={selectedCategory} />
   {/snippet}
 
   {#if textEditing}
@@ -110,29 +105,50 @@ const textEditing = $derived(
       <SpecimenEditor seedHtml={DEFAULT_TEXT} class="h-full" />
     </div>
   {:else}
-    <div
-      class="grid h-full grid-cols-1 gap-4 bg-surface-50-950 p-4 md:grid-cols-2">
+    <div class="preview-shell h-full bg-surface-50-950 p-3 sm:p-4">
       <h1 class="sr-only">Browse fonts</h1>
       <div
-        class="flex flex-col gap-4"
-        class:col-span-2={!fontFamilyRight.value}>
-        <FontColumn
-          font={getFontByFamily(fontFamily.value)}
-          fontSize={fontSize.value}
-          ligatures={ligatures.value} />
-      </div>
-      {#if fontFamilyRight.value}
-        <div class="relative hidden flex-col gap-4 md:flex">
+        class="preview-grid grid h-full min-h-0 gap-3 sm:gap-4"
+        class:has-compare={Boolean(fontFamilyRight.value)}>
+        <div class="flex min-h-0">
           <FontColumn
-            font={getFontByFamily(fontFamilyRight.value)}
+            font={getFontByFamily(fontFamily.value)}
             fontSize={fontSize.value}
             ligatures={ligatures.value} />
-          <button
-            class="btn preset-filled-surface-500 absolute bottom-4 self-center"
-            onclick={() => (fontFamilyRight.value = '')}
-            >Clear comparison</button>
         </div>
-      {/if}
+        {#if fontFamilyRight.value}
+          <div class="compare-column flex min-h-0 flex-col gap-3">
+            <FontColumn
+              font={getFontByFamily(fontFamilyRight.value)}
+              fontSize={fontSize.value}
+              ligatures={ligatures.value} />
+            <button
+              class="btn btn-sm preset-tonal-surface shrink-0 self-center"
+              onclick={() => (fontFamilyRight.value = '')}
+              >Clear comparison</button>
+          </div>
+        {/if}
+      </div>
     </div>
   {/if}
 </AppFrame>
+
+<style>
+.preview-shell {
+  container-type: inline-size;
+}
+.preview-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.preview-grid.has-compare {
+  grid-template-rows: repeat(2, minmax(26rem, 1fr));
+  overflow: auto;
+}
+@container (min-width: 52rem) {
+  .preview-grid.has-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+}
+</style>

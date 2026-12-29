@@ -14,9 +14,10 @@ let { fonts }: { fonts: Font[] } = $props();
   <table class="table w-full table-fixed">
     <thead>
       <tr>
-        <th>Font Family</th>
-        <th class="hidden w-11 md:table-cell">Preview</th>
-        <th class="w-36">Actions</th>
+        <th class="px-3">Font family</th>
+        <th class="hidden w-11 md:table-cell"
+          ><span class="sr-only">Compare</span></th>
+        <th class="w-36"><span class="sr-only">Font actions</span></th>
       </tr>
     </thead>
     <tbody>

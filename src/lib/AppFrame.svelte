@@ -29,7 +29,7 @@ let {
 } = $props();
 </script>
 
-<div class="flex h-full flex-col overflow-hidden">
+<div class="flex h-full min-h-0 flex-col overflow-hidden">
   <a
     href="#main-content"
     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-primary-500 focus:px-4 focus:py-2 focus:text-primary-contrast-500"
@@ -73,9 +73,9 @@ let {
 /* Desktop rail width: user-draggable (--sidebar-width, persisted) but clamped so
    the duel specimens never get crushed. Mobile keeps Tailwind's `w-0` (the
    Sidebar component renders as a full-screen drawer there). */
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .sidebar-rail {
-    width: clamp(280px, var(--sidebar-width), min(560px, 42vw));
+    width: clamp(288px, var(--sidebar-width), min(520px, 36vw));
   }
 }
 </style>

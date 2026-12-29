@@ -36,11 +36,11 @@ function handleHomeNav(event: MouseEvent) {
 </script>
 
 <div
-  class="flex flex-row items-center justify-between gap-2 border-b border-surface-200-800 bg-surface-100-900 p-3 sm:gap-4 sm:p-4">
-  <div class="flex items-center justify-center gap-2 sm:gap-4">
+  class="flex min-h-16 flex-row items-center justify-between gap-3 border-b border-surface-200-800 bg-surface-100-900 px-4 py-2 sm:px-5">
+  <div class="flex min-w-0 items-center gap-2 sm:gap-3">
     {#if showMenu}
       <button
-        class="btn-icon preset-tonal-surface lg:hidden"
+        class="btn-icon preset-tonal-surface xl:hidden"
         onclick={() => (menuOpen.value = !menuOpen.value)}
         aria-label={menuOpen.value ? 'Close menu' : 'Open menu'}
         aria-expanded={menuOpen.value}
@@ -49,7 +49,7 @@ function handleHomeNav(event: MouseEvent) {
       </button>
     {/if}
     <a href="{base}/" aria-label="TypefaceOff home" onclick={handleHomeNav}
-      ><Logo class="text-xl sm:text-3xl" /></a>
+      ><Logo class="text-xl sm:text-2xl" /></a>
   </div>
 
   <!-- Desktop primary nav. On mobile these live in the bottom tab bar

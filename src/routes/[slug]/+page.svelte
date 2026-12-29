@@ -52,7 +52,9 @@ const fonts = $derived(
 // and it fires on the initial load too.
 afterNavigate(() => {
   if (currentFont && sidebarComponent) {
-    menuOpen.value = true;
+    // Let the selected specimen lead on arrival. The picker opens only after
+    // the user asks for it, and closes again after choosing another font.
+    menuOpen.value = false;
     sidebarComponent.scrollToTop();
   }
 });
@@ -104,41 +106,23 @@ afterNavigate(() => {
                 size={16}
                 class="chevron shrink-0 opacity-60 transition-transform" />
             </summary>
-            <div class="mt-2 table-wrap !overflow-x-hidden !rounded-none">
-              <table class="table !whitespace-nowrap !rounded-none text-left">
-                <tbody>
-                  {#if currentFont.designer}
-                    <tr>
-                      <th>Designer</th>
-                      <td>{currentFont.designer}</td>
-                    </tr>
-                  {/if}
-                  <tr>
-                    <th>Download URL</th>
-                    <td>
-                      <a class="btn" href={currentFont.downloadUrl}>
-                        <Icon name="download" size={16} />
-                        <span class="max-w-[16rem] truncate"
-                          >{currentFont.downloadUrl}</span>
-                      </a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>Website URL</th>
-                    <td>
-                      <a
-                        class="btn"
-                        href={currentFont.siteUrl}
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        <Icon name="external" size={16} />
-                        <span class="max-w-[16rem] truncate"
-                          >{currentFont.siteUrl}</span>
-                      </a>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="mt-3 flex min-w-0 flex-col gap-3">
+              {#if currentFont.designer}
+                <p class="min-w-0 text-sm leading-snug">
+                  <span class="block text-xs text-surface-800-200"
+                    >Designed by</span>
+                  <span class="block truncate" title={currentFont.designer}
+                    >{currentFont.designer}</span>
+                </p>
+              {/if}
+              <FontLinks
+                font={currentFont}
+                size={17}
+                details={false}
+                showLabels
+                shortLabels
+                labelClass=""
+                groupClass="preset-outlined-surface-500 self-start" />
             </div>
           </details>
         </div>
@@ -197,15 +181,7 @@ afterNavigate(() => {
   {/snippet}
 
   {#snippet pageHeader()}
-    <!-- Desktop: full controls bar. Mobile: compact bar (swatch row + size stay
-         visible, toggles tucked). `category` surfaces the swatch set that
-         applies to this font. -->
-    <div class="hidden lg:block">
-      <Controls category={currentFont?.category} />
-    </div>
-    <div class="lg:hidden">
-      <Controls compact category={currentFont?.category} />
-    </div>
+    <Controls compact category={currentFont?.category} />
   {/snippet}
 
   {#if currentFont && textEditing}
@@ -214,28 +190,29 @@ afterNavigate(() => {
       <SpecimenEditor seedHtml={DEFAULT_TEXT} class="h-full" />
     </div>
   {:else if currentFont}
-    <div
-      class="grid h-full grid-cols-1 gap-4 bg-surface-50-950 p-4 md:grid-cols-2">
+    <div class="preview-shell h-full bg-surface-50-950 p-3 sm:p-4">
       <div
-        class="flex flex-col gap-4"
-        class:col-span-2={!fontFamilyRight.value}>
-        <FontColumn
-          font={currentFont}
-          fontSize={fontSize.value}
-          ligatures={ligatures.value} />
-      </div>
-      {#if fontFamilyRight.value}
-        <div class="relative hidden flex-col gap-4 md:flex">
+        class="preview-grid grid h-full min-h-0 gap-3 sm:gap-4"
+        class:has-compare={Boolean(fontFamilyRight.value)}>
+        <div class="flex min-h-0">
           <FontColumn
-            font={getFontByFamily(fontFamilyRight.value)}
+            font={currentFont}
             fontSize={fontSize.value}
             ligatures={ligatures.value} />
-          <button
-            class="btn preset-filled-surface-500 absolute bottom-10 self-center"
-            onclick={() => (fontFamilyRight.value = '')}
-            >Clear comparison</button>
         </div>
-      {/if}
+        {#if fontFamilyRight.value}
+          <div class="compare-column flex min-h-0 flex-col gap-3">
+            <FontColumn
+              font={getFontByFamily(fontFamilyRight.value)}
+              fontSize={fontSize.value}
+              ligatures={ligatures.value} />
+            <button
+              class="btn btn-sm preset-tonal-surface shrink-0 self-center"
+              onclick={() => (fontFamilyRight.value = '')}
+              >Clear comparison</button>
+          </div>
+        {/if}
+      </div>
     </div>
   {:else}
     <div class="flex h-full flex-col items-center justify-center gap-4 p-8">
@@ -250,5 +227,22 @@ afterNavigate(() => {
 /* Rotate the disclosure chevron when its <details> is open. */
 .disclosure[open] :global(.chevron) {
   transform: rotate(180deg);
+}
+.preview-shell {
+  container-type: inline-size;
+}
+.preview-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.preview-grid.has-compare {
+  grid-template-rows: repeat(2, minmax(26rem, 1fr));
+  overflow: auto;
+}
+@container (min-width: 52rem) {
+  .preview-grid.has-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
 }
 </style>

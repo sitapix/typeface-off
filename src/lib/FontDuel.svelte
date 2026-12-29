@@ -114,6 +114,14 @@ function pick(i: number, event: MouseEvent) {
   }
 }
 
+/* Tablets have enough horizontal room to compare directly, even while they use
+   the compact game toolbar instead of the persistent desktop rail. */
+@media (min-width: 768px) {
+  .font-duel {
+    flex-direction: row;
+  }
+}
+
 .duel-half {
   position: relative;
   flex: 1 1 0%;

@@ -108,6 +108,27 @@ const picksMade = $derived.by(() => {
 });
 const progress = $derived(totalPicks ? Math.min(1, picksMade / totalPicks) : 0);
 
+// Round context for the desktop duel header. Every real matchup eliminates
+// exactly one font (byes eliminate nobody and cost no tap), so the survivors
+// are simply the pool minus the picks made, and the bracket is as deep as a
+// single-elimination tree over that pool.
+const fontsLeft = $derived(Math.max(0, poolSize - picksMade));
+const totalRounds = $derived(poolSize > 1 ? Math.ceil(Math.log2(poolSize)) : 0);
+const roundNumber = $derived(
+  Math.min(totalRounds, (game?.currentRound ?? 0) + 1)
+);
+// Name the closing rounds — the wink a bracket has earned — and fall back to a
+// plain count earlier on, where "Round 2 of 5" is the more useful fact.
+const roundLabel = $derived(
+  fontsLeft <= 2
+    ? 'Final'
+    : fontsLeft <= 4
+      ? 'Semifinals'
+      : fontsLeft <= 8
+        ? 'Quarterfinals'
+        : `Round ${roundNumber} of ${totalRounds}`
+);
+
 // Bracket-placement tiers for the shareable results card (champion → quarters).
 const tiers = $derived(
   game && champion ? placeFonts(game.rounds, game.finalRound, 10) : []
@@ -477,7 +498,14 @@ function fitBracket(host: HTMLDivElement) {
                     ? 'preset-tonal-primary'
                     : 'preset-tonal-surface'}>
                   <span {@attach lazyFont(font.family)}>
-                    {showName.value ? font.family : 'ABC abc 123'}
+                    <!-- Names are hidden until the game ends (that's the point —
+                         you judge letterforms, not reputations). The old
+                         placeholder repeated "ABC abc 123" in every slot, which
+                         at minimap scale is 24 rows of illegible static. "Aa" is
+                         still a micro-specimen in the font's own face, but it
+                         lets the tree read as structure: who's left, which side
+                         won, where you are. -->
+                    {showName.value ? font.family : 'Aa'}
                   </span>
                 </PlayerBadge>
               {/each}
@@ -491,6 +519,46 @@ function fitBracket(host: HTMLDivElement) {
         </div>
       {/if}
     {/each}
+  </div>
+{/snippet}
+
+<!-- Desktop round context. Mobile carries this in its toolbar (progress bar +
+     count); desktop had nothing at all once the one-time prompt below was spent,
+     so a returning player got two specimens and no sense of where they were or
+     how much was left. One quiet row, chrome-sized: where you are, how far along,
+     how many survive. The bar is the same control as the mobile one. -->
+{#snippet roundHeader()}
+  <div class="mb-3 flex shrink-0 items-center gap-4">
+    <span class="shrink-0 text-sm font-semibold">{roundLabel}</span>
+    <div
+      class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-surface-300-700"
+      role="progressbar"
+      aria-label="Tournament progress"
+      aria-valuenow={picksMade}
+      aria-valuemin={0}
+      aria-valuemax={totalPicks}>
+      <div
+        class="h-full rounded-full bg-primary-500 transition-[width] duration-300 ease-out"
+        style="width: {Math.round(progress * 100)}%">
+      </div>
+    </div>
+    <span class="shrink-0 text-sm tabular-nums text-surface-800-200"
+      >{fontsLeft} left</span>
+    <Popover positioning={{ placement: 'bottom-end' }}>
+      <Popover.Trigger class="btn btn-sm preset-tonal-surface shrink-0 gap-1.5">
+        <Icon name="settings" size={16} />
+        <span>Display</span>
+        <Icon name="chevron" size={14} />
+      </Popover.Trigger>
+      <Portal>
+        <Popover.Positioner>
+          <Popover.Content
+            class="card z-50 w-80 border border-surface-200-800 bg-surface-100-900 shadow-xl">
+            <Controls inSheet category={selectedCategory} />
+          </Popover.Content>
+        </Popover.Positioner>
+      </Portal>
+    </Popover>
   </div>
 {/snippet}
 
@@ -513,7 +581,6 @@ function fitBracket(host: HTMLDivElement) {
 
 <AppFrame
   headerClass={!champion && topCollapsed.value ? 'hidden lg:block' : ''}
-  pageHeaderClass={champion ? 'hidden' : 'hidden lg:block'}
   onhome={goHome}>
   {#snippet header()}
     <Header showMenu={false} onhome={goHome} />
@@ -534,43 +601,30 @@ function fitBracket(host: HTMLDivElement) {
           {@render modeToggle()}
         </div>
       {/if}
-      <button class="btn preset-filled-primary-500" onclick={startGame}
-        >Restart game</button>
+      <button class="btn w-full preset-tonal-surface gap-2" onclick={startGame}>
+        <Icon name="reset" size={17} />
+        <span>Restart game</span>
+      </button>
       {#if game?.rounds.length}
-        <!-- Full bracket as a glanceable minimap: the tree is wider than the
-             sidebar, so bracket-fit scales it down to the column width (no
-             horizontal scroll). On mobile it's the toolbar's bracket overlay. -->
-        <div class="hidden p-2 lg:block">
-          <div class="bracket-fit" {@attach fitBracket}>
-            {@render bracketTree()}
+        <!-- The bracket is supporting context, not the primary task. Keep it
+             available without making its dense tree dominate the rail. -->
+        <details class="group border-t border-surface-200-800 pt-3">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold select-none [&::-webkit-details-marker]:hidden">
+            <span>Bracket overview</span>
+            <Icon
+              name="chevron"
+              size={16}
+              class="shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div class="hidden p-2 pt-4 xl:block">
+            <div class="bracket-fit" {@attach fitBracket}>
+              {@render bracketTree()}
+            </div>
           </div>
-        </div>
+        </details>
       {/if}
     </Sidebar>
-  {/snippet}
-
-  {#snippet pageHeader()}
-    <!-- Desktop specimen-display settings tucked behind one quiet Popover, so the
-         duel (the single decision) owns first contact instead of an always-on bar
-         of refinements. Same Controls as the mobile sheet, just disclosed. -->
-    <div
-      class="flex items-center justify-end border-b border-surface-200-800 bg-surface-100-900 px-4 py-2">
-      <Popover positioning={{ placement: 'bottom-end' }}>
-        <Popover.Trigger class="btn btn-sm preset-tonal-surface gap-1.5">
-          <Icon name="settings" size={16} />
-          <span>Display</span>
-          <Icon name="chevron" size={14} />
-        </Popover.Trigger>
-        <Portal>
-          <Popover.Positioner>
-            <Popover.Content
-              class="card z-50 w-80 border border-surface-200-800 bg-surface-100-900 shadow-xl">
-              <Controls inSheet category={selectedCategory} />
-            </Popover.Content>
-          </Popover.Positioner>
-        </Portal>
-      </Popover>
-    </div>
   {/snippet}
 
   <div class="h-full overflow-hidden bg-surface-50-950">
@@ -587,8 +641,8 @@ function fitBracket(host: HTMLDivElement) {
           <SpecimenEditor class="min-h-0 flex-1" seedHtml={editorSeed} />
         </div>
       {:else}
-        <!-- MOBILE / TABLET: tap-to-pick duel — both fonts on screen, no scroll -->
-        <div class="flex h-full flex-col p-3 pt-2 lg:hidden">
+        <!-- MOBILE / TABLET: compact chrome with a responsive stacked/side-by-side duel. -->
+        <div class="flex h-full flex-col p-3 pt-2 xl:hidden">
           {#if editMode.value}
             <!-- Friendly heads-up: tapping types now, not picks. One tap out. -->
             <div
@@ -704,7 +758,8 @@ function fitBracket(host: HTMLDivElement) {
         </div>
 
         <!-- DESKTOP: prompt above, side-by-side specimens, bracket in the sidebar -->
-        <div class="hidden h-full flex-col p-4 lg:flex">
+        <div class="hidden h-full flex-col p-4 xl:flex">
+          {@render roundHeader()}
           {@render duelPrompt()}
           <div class="grid min-h-0 flex-1 grid-cols-2 grid-rows-1 gap-4">
             <div class="relative flex h-full flex-col gap-3">
@@ -717,13 +772,21 @@ function fitBracket(host: HTMLDivElement) {
                 ligatures={ligatures.value}
                 variant="specimen"
                 seed={specimenSeed} />
+              <!-- In flow, not `absolute bottom-10`: floating, it landed on top
+                   of the charset rows at ordinary desktop heights (1024x768
+                   buries both alphabet lines) and over the code on mono. Those
+                   rows are the fair-completeness guarantee — the same glyphs
+                   under every face — so covering them defeats the comparison the
+                   screen exists for. It keeps its lift (the shadow) and costs the
+                   specimen ~56px, which is the cheaper trade. Fixes every
+                   category at once, without threading a reserve prop through
+                   CodePreview's caret-critical padding. -->
               <button
                 bind:this={leftButton}
-                class="btn preset-filled-primary-500 absolute bottom-10 left-1/2 -translate-x-1/2 shadow-xl"
-                aria-label="Choose left font"
+                class="btn preset-filled-primary-500 shrink-0 self-center shadow-xl"
+                aria-label="Choose left font, or press the left arrow key"
                 onclick={() => chooseWinner(duel.players[0], leftButton)}
-                >Choose or press <kbd class="kbd" aria-hidden="true">⇽</kbd
-                ></button>
+                >Choose <kbd class="kbd" aria-hidden="true">⇽</kbd></button>
             </div>
             <div class="relative flex h-full flex-col gap-3">
               <FontHeader font={duel.players[1]} />
@@ -737,57 +800,72 @@ function fitBracket(host: HTMLDivElement) {
                 seed={specimenSeed} />
               <button
                 bind:this={rightButton}
-                class="btn preset-filled-primary-500 absolute bottom-10 left-1/2 -translate-x-1/2 shadow-xl"
-                aria-label="Choose right font"
+                class="btn preset-filled-primary-500 shrink-0 self-center shadow-xl"
+                aria-label="Choose right font, or press the right arrow key"
                 onclick={() => chooseWinner(duel.players[1], rightButton)}
-                >Choose or press <kbd class="kbd" aria-hidden="true">⇾</kbd
-                ></button>
+                >Choose <kbd class="kbd" aria-hidden="true">⇾</kbd></button>
             </div>
           </div>
         </div>
       {/if}
     {:else if champion}
-      <div class="h-full overflow-auto">
-        <div
-          class="relative min-h-full overflow-hidden border-4 border-surface-950-50 bg-surface-50-950 p-6 text-center lg:p-10">
-          <img
-            class="absolute right-0 bottom-0 left-0 mx-auto max-w-full opacity-60"
-            src="{base}/trophy.png"
-            alt="Trophy of Font"
-            width="395"
-            height="440" />
+      <div class="h-full overflow-auto bg-surface-50-950">
+        <div class="min-h-full px-6 py-10 lg:py-14">
           <div
-            class="relative mx-auto flex max-w-5xl flex-col gap-8 p-4 md:p-10">
-            <div
-              class="flex flex-col gap-2 border-t-2 border-surface-700-300 pt-8">
-              <h2 class="h2 text-balance">Certificate of Distinction</h2>
-              <h3 class="h4">Hereby crowned champion</h3>
-            </div>
-            <div class="flex flex-col items-center gap-4">
+            class="mx-auto flex max-w-3xl flex-col items-center gap-7 text-center">
+            <!-- The trophy marks the finish (PRODUCT.md wants it to), but it was
+                 a 395px render washed to 60% and absolutely positioned *behind*
+                 the copy: it pushed the prose and the signature lines under AA
+                 and fought the card's greyscale. Small, opaque and clear of the
+                 text, it reads as a mark rather than a stain. Decorative next to
+                 the champion's name, so alt="" keeps it out of the a11y tree. -->
+            <img
+              class="h-14 w-auto shrink-0"
+              src="{base}/trophy.png"
+              alt=""
+              width="395"
+              height="440" />
+            <div class="flex flex-col items-center gap-3">
+              <p class="eyebrow text-surface-800-200">
+                Certificate of Distinction
+              </p>
+              <!-- The champion, set in its own face, is now the largest type on
+                   the screen — the Specimen-Is-The-Type rule. It used to be
+                   outweighed by "Certificate of Distinction" at h2 in bold
+                   system-ui, which put the chrome above the thing you played for,
+                   and the name was then printed a second time on the card below.
+                   The ceremony copy is label-sized; the typeface carries it.
+                   Synthesis off: most catalog faces ship weight 400 only, and a
+                   faked bold at display size smears. -->
               <div
-                class="text-4xl md:text-6xl"
-                style="font-family: '{champion.family}'">
+                class="text-5xl leading-[1.05] text-balance md:text-7xl"
+                style="font-family: '{champion.family}'; font-synthesis: none;">
                 {champion.family}
               </div>
-              <!-- Labelled font actions: bare icons here read as "download the
-                   image" next to the share card, so always show the text. Short
-                   labels (no family name) keep all three on one compact row
-                   instead of a tall stack; the aria-labels stay descriptive. -->
-              <FontLinks
-                font={champion}
-                size={20}
-                showLabels
-                shortLabels
-                labelClass=""
-                detailLabel="Details"
-                groupClass="preset-tonal-surface text-sm" />
             </div>
+            <!-- Labelled font actions: bare icons here read as "download the
+                 image" next to the share card, so always show the text. Short
+                 labels (no family name) keep all three on one compact row
+                 instead of a tall stack; the aria-labels stay descriptive. -->
+            <FontLinks
+              font={champion}
+              size={20}
+              showLabels
+              shortLabels
+              labelClass=""
+              detailLabel="Details"
+              groupClass="preset-tonal-surface text-sm" />
 
             <!-- Shareable Top-10 placement card. The Save/Share actions are the
                  finish-and-share spine, so they sit above the (tall) poster
-                 where they're reachable without scrolling past it. -->
+                 where they're reachable without scrolling past it.
+                 `w-full` matters: the column is `items-center`, so a flex item
+                 shrinks to its content unless told otherwise — and the card's
+                 `w-[85%]` would then resolve against the Save/Share row (~282px)
+                 instead of the column, rendering the poster at half size. The
+                 card is the payoff; it gets its full 490px. -->
             {#if tiers.length}
-              <div class="flex flex-col items-center gap-4">
+              <div class="flex w-full flex-col items-center gap-4">
                 <div class="flex flex-wrap justify-center gap-2">
                   <button
                     class="btn preset-filled-primary-500"
@@ -832,14 +910,24 @@ function fitBracket(host: HTMLDivElement) {
               </div>
             {/if}
 
+            <!-- The mock-grandiose flourish, kept (it's the brand's wink) but
+                 demoted from `h4` to what it actually is: a caption. As a bold
+                 heading it competed with the champion's own letterforms, and it
+                 sat over the trophy wash at well under AA. -->
+            <p
+              class="max-w-[48ch] text-sm leading-relaxed text-pretty text-surface-800-200">
+              For mastering the art of bézier curve pageantry, where serifs and
+              counters stand heroic and triumphant in the tumultuous tournament
+              of type.
+            </p>
+
             <!-- Mobile post-game controls. The desktop sidebar carries restart,
                  the category filter, and the bracket the whole game; the mobile
                  results screen has no toolbar, so without this there's no way to
                  start over, pick a different matchup, or review the bracket.
-                 Sits on a solid surface so the outlined controls keep their
-                 contrast over the decorative trophy behind them (WCAG AA). -->
+                 Last in the column: read the result, then decide what's next. -->
             <div
-              class="relative flex flex-col gap-3 rounded-lg border border-surface-200-800 bg-surface-50-950 p-4 lg:hidden">
+              class="flex w-full flex-col gap-3 rounded-lg border border-surface-200-800 p-4 lg:hidden">
               <div class="flex flex-wrap justify-center gap-2">
                 <button
                   class="btn preset-filled-primary-500"
@@ -862,22 +950,6 @@ function fitBracket(host: HTMLDivElement) {
                 {@render modeToggle()}
               {/if}
             </div>
-
-            <h4 class="h4 text-pretty">
-              For mastering the art of bézier curve pageantry, where serifs and
-              counters stand heroic and triumphant in the tumultuous tournament
-              of type.
-            </h4>
-            <div class="mt-10 hidden justify-between md:flex">
-              <div>
-                <p class="mb-2">__________________________</p>
-                <p class="text-center">Head of Kerning</p>
-              </div>
-              <div>
-                <p class="mb-2">__________________________</p>
-                <p class="text-center">Master of Ceremonies</p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -892,10 +964,10 @@ function fitBracket(host: HTMLDivElement) {
      desktop even if `showBracket` were somehow set there. -->
 <Dialog open={showBracket} onOpenChange={(d) => (showBracket = d.open)}>
   <Portal>
-    <Dialog.Backdrop class="fixed inset-0 z-40 bg-surface-950/40 lg:hidden" />
-    <Dialog.Positioner class="fixed inset-0 z-50 flex lg:hidden">
+    <Dialog.Backdrop class="fixed inset-0 z-40 bg-surface-950/40 xl:hidden" />
+    <Dialog.Positioner class="fixed inset-0 z-50 flex xl:hidden">
       <Dialog.Content
-        class="flex h-full w-full flex-col bg-surface-50-950 outline-none">
+        class="flex h-full w-full flex-col bg-surface-50-950 pt-[env(safe-area-inset-top)] outline-none">
         <div
           class="flex shrink-0 items-center justify-between border-b border-surface-200-800 bg-surface-100-900 p-4">
           <Dialog.Title class="font-semibold">Bracket</Dialog.Title>

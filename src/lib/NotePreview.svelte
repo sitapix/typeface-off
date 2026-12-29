@@ -74,13 +74,13 @@ const hasCustom = $derived(isCustomPreview(previewText.value));
       <p class="mt-3 opacity-90">
         Chewed in West African cultures individually or in a social setting, the
         nut has a bitter flavor and is offered to guests as a sign of
-        hospitality &amp; friendship — often shared at weddings, funerals, and
-        naming ceremonies.
+        hospitality &amp; friendship. It is often shared at weddings, funerals,
+        and naming ceremonies.
       </p>
       <p
         class="mt-4 opacity-70"
         style="font-size: {fontSize * 0.85}px; line-height: 1.5;">
-        0123456789 — ABCDEFG abcdefg .,;:!?‘’“”&amp;@#%*()
+        0123456789 - ABCDEFG abcdefg .,;:!?‘’“”&amp;@#%*()
       </p>
     </article>
   {/if}

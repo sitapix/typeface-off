@@ -136,8 +136,8 @@ function resetSample() {
        never a wall) and the size slider sits below it — both always visible. The
        toggles and the secondary swatch set live in the "more" popover. -->
   <div
-    class="flex flex-col gap-2 border-b border-surface-200-800 bg-surface-100-900 px-3 py-2">
-    <div class="flex items-center gap-2">
+    class="flex flex-col gap-2 border-b border-surface-200-800 bg-surface-100-900 px-3 py-2 lg:flex-row lg:items-center lg:gap-4 lg:px-4">
+    <div class="flex min-w-0 items-center gap-2 lg:flex-1">
       <div
         class="swatch-scroll flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto"
         role="group"
@@ -176,7 +176,7 @@ function resetSample() {
         </Portal>
       </Popover>
     </div>
-    <FontSizeSlider compact class="w-full" />
+    <FontSizeSlider compact class="w-full lg:max-w-sm lg:flex-1" />
   </div>
 {:else}
   <div

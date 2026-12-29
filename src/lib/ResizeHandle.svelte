@@ -5,7 +5,7 @@ import { sidebarWidth } from '$lib/store.svelte';
 // resizes the rail by writing a px width to the shared `sidebarWidth` store; the
 // real visual min/max is a CSS clamp() on the rail in AppFrame, so here we only
 // keep a loose storage range. lg+ only (hidden on the mobile full-screen drawer).
-const DEFAULT = 352;
+const DEFAULT = 320;
 const STEP = 16;
 
 let handle: HTMLDivElement;
@@ -71,10 +71,10 @@ function onkeydown(e: KeyboardEvent) {
   aria-label="Resize sidebar"
   aria-valuenow={Math.round(sidebarWidth.value)}
   aria-valuemin={280}
-  aria-valuemax={560}
+  aria-valuemax={520}
   title="Drag to resize (double-click to reset)"
   tabindex="0"
-  class="resize-handle hidden lg:block"
+  class="resize-handle hidden xl:block"
   class:dragging={dragging}
   onpointerdown={onpointerdown}
   onkeydown={onkeydown}

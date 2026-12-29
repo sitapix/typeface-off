@@ -10,19 +10,23 @@ let {
   font,
   fontSize = 20,
   ligatures = true,
-  previewClass = 'overflow-hidden rounded-lg'
+  previewClass = 'min-h-0 flex-1 overflow-hidden rounded-lg',
+  class: className = ''
 }: {
   font?: Font;
   fontSize?: number;
   ligatures?: boolean;
   previewClass?: string;
+  class?: string;
 } = $props();
 </script>
 
-<FontHeader font={font} />
-<FontPreview
-  class={previewClass}
-  fontSize={fontSize}
-  family={font?.family}
-  category={font?.category}
-  ligatures={ligatures} />
+<div class="flex min-h-0 flex-1 flex-col gap-3 {className}">
+  <FontHeader font={font} />
+  <FontPreview
+    class={previewClass}
+    fontSize={fontSize}
+    family={font?.family}
+    category={font?.category}
+    ligatures={ligatures} />
+</div>

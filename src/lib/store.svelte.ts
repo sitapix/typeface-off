@@ -20,7 +20,7 @@ export const searchTerm = persisted<string>('searchTerm', '');
 // punctuation so even the untouched default shows the font working across styles.
 // Tiptap-shaped tags (<h1>/<p>/<strong>/<em>) so the editor round-trips it cleanly.
 export const DEFAULT_TEXT =
-  '<h1>Sphinx of black quartz</h1><p>Judge my vow — the <strong>quick brown fox</strong> jumps over the <em>lazy dog</em>.</p><p>Typography &amp; legibility: “quotes,” (parens), $1,234.56, 50% — 0123456789.</p>';
+  '<h1>Sphinx of black quartz</h1><p>Judge my vow. The <strong>quick brown fox</strong> jumps over the <em>lazy dog</em>.</p><p>Typography &amp; legibility: “quotes,” (parens), $1,234.56, 50% - 0123456789.</p>';
 // Shared type-tester copy (rich HTML) for the text specimens — the same content
 // across every font and both Game-duel panels. Persisted. Edited live in the one
 // SampleComposer (Tiptap); every specimen renders it read-only via {@html}, so it
@@ -50,7 +50,7 @@ export const menuOpen = persisted<boolean>('menuOpen', false);
 // Desktop (lg+) sidebar rail width in px, user-draggable via ResizeHandle.
 // Clamped where it's consumed (AppFrame), not here, since the max depends on the
 // viewport. 352 = the previous fixed `lg:w-[22rem]`.
-export const sidebarWidth = persisted<number>('sidebarWidth', 352);
+export const sidebarWidth = persisted<number>('sidebarWidth', 320);
 export const showName = persisted<boolean>('showName', false);
 export const ligatures = persisted<boolean>('ligatures', true);
 // Mobile: collapse the app header + controls to give the duel more room.

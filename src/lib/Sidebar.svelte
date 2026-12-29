@@ -29,34 +29,36 @@ export function scrollToTop() {
   id="app-sidebar"
   aria-label="Sidebar"
   class={drawer
-    ? 'absolute z-20 flex h-full w-screen flex-col bg-surface-100-900 shadow-xl transition-transform duration-200 ease-out lg:static lg:w-full lg:translate-x-0 lg:shadow-none'
-    : 'hidden h-full w-full flex-col bg-surface-100-900 lg:flex'}
-  class:-translate-x-full={drawer && !menuOpen.value}>
+    ? 'absolute z-20 flex h-full w-screen min-w-0 flex-col overflow-hidden bg-surface-100-900 shadow-xl transition-[transform,visibility] duration-200 ease-out xl:static xl:visible xl:w-full xl:translate-x-0 xl:shadow-none'
+    : 'hidden h-full w-full min-w-0 flex-col overflow-hidden bg-surface-100-900 xl:flex'}
+  class:-translate-x-full={drawer && !menuOpen.value}
+  class:invisible={drawer && !menuOpen.value}>
   {#if pinned}
     <!-- Fixed at the top of the drawer; only when a drawer is actually used (mobile). -->
-    <div class="shrink-0 p-4 pb-2 lg:hidden">
+    <div class="shrink-0 p-4 pb-2 xl:hidden">
       {@render pinned()}
     </div>
   {/if}
   <div
     bind:this={scroller}
-    class="flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-4">
+    class="flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-4">
     {@render children?.()}
+    <!-- Keep the attribution in the scroll flow. On short laptops the bracket
+         and font list should get the full rail height before this note. -->
+    <footer
+      class="mt-auto border-t border-surface-200-800 pt-4 text-xs text-surface-800-200">
+      Specimen text from <a
+        class="underline decoration-surface-400 underline-offset-2 hover:text-primary-500"
+        href="https://en.wikipedia.org/"
+        target="_blank"
+        rel="noopener noreferrer">Wikipedia</a
+      >, licensed
+      <a
+        class="underline decoration-surface-400 underline-offset-2 hover:text-primary-500"
+        href="https://creativecommons.org/licenses/by-sa/4.0/"
+        target="_blank"
+        rel="noopener noreferrer">CC BY-SA 4.0</a
+      >.
+    </footer>
   </div>
-  <!-- App-wide license note for the Wikipedia specimen text (CC BY-SA); the
-       per-item credit is in SpecimenPreview. -->
-  <footer class="shrink-0 px-4 pb-4 pt-2 text-xs text-surface-800-200">
-    Specimen text from <a
-      class="underline decoration-surface-400 underline-offset-2 hover:text-primary-500"
-      href="https://en.wikipedia.org/"
-      target="_blank"
-      rel="noopener noreferrer">Wikipedia</a
-    >, licensed
-    <a
-      class="underline decoration-surface-400 underline-offset-2 hover:text-primary-500"
-      href="https://creativecommons.org/licenses/by-sa/4.0/"
-      target="_blank"
-      rel="noopener noreferrer">CC BY-SA 4.0</a
-    >.
-  </footer>
 </aside>
